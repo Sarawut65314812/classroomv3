@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react'
 import MatchingBoard from '../../components/MatchingBoard'
-import Mascot from '../../components/Mascot'
 import { audioManager } from '../../utils/audio'
 import { getMatchingPairs } from '../../services/storage'
 import './PlayMatching.css'
@@ -88,16 +87,6 @@ function PlayMatching() {
         <MatchingBoard
           pairs={storedPairs.length > 0 ? storedPairs : samplePairs[difficulty]}
           onComplete={handleComplete}
-        />
-        <Mascot 
-          messages={[
-            'ลองโยงเส้นดูสิ! 🎯',
-            'เก่งมาก! ถูกแล้ว! ✅',
-            'อืม ผิดนิดหน่อย 😊',
-            'เยี่ยมเลย! 🌟',
-            'สนุกไหม? 🎮',
-            'เกือบหมดแล้ว! 💪'
-          ]}
         />
       </div>
     )

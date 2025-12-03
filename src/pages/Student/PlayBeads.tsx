@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react'
 import FloatingBeadsBoard from '../../components/FloatingBeadsBoard'
-import Mascot from '../../components/Mascot'
 import { audioManager } from '../../utils/audio'
 import './PlayBeads.css'
 
@@ -104,16 +103,6 @@ function PlayBeads() {
           sequence={mode === 'sequence' ? sampleSequence : []}
           baskets={mode === 'basket' ? sampleBaskets : []}
           onComplete={handleComplete}
-        />
-        <Mascot 
-          messages={[
-            mode === 'sequence' ? 'แตะตามหมายเลขนะ! 🎯' : 'ลากใส่ตะกร้าที่ถูกสี! 🧺',
-            'เก่งมาก! ถูกต้อง! ✨',
-            'ไม่ถูกล่ะ ลองใหม่! 😊',
-            'เยี่ยมเลย! 🌟',
-            'สนุกไหม? 🎮',
-            'อีกนิดเดียว! 💪'
-          ]}
         />
       </div>
     )

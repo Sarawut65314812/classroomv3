@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react'
 import ShadowMatchingBoard from '../../components/ShadowMatchingBoard'
-import Mascot from '../../components/Mascot'
 import { audioManager } from '../../utils/audio'
 import { getShadowItems } from '../../services/storage'
 import './PlayShadow.css'
@@ -158,16 +157,6 @@ function PlayShadow() {
         <ShadowMatchingBoard
           items={gameItems}
           onComplete={handleComplete}
-        />
-        <Mascot 
-          messages={[
-            'ลากเงาให้ตรงกับรูปนะ! 🌙',
-            'เก่งมาก! ตรงแล้ว! ⭐',
-            'ลองใหม่อีกครั้ง! 😊',
-            'เยี่ยมเลย! 🎉',
-            'สนุกไหม? 🎮',
-            'เกือบหมดแล้ว! 💪'
-          ]}
         />
       </div>
     )
