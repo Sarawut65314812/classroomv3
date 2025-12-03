@@ -120,7 +120,10 @@ function PlayPuzzle() {
       <div className="setup-container">
         {puzzleConfigs.length > 0 && (
           <div className="setup-card">
-            <h2>📦 เลือกชุดจิ๊กซอว์จากครู</h2>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
+              <h2 style={{ margin: 0 }}>📦 เลือกชุดจิ๊กซอว์จากครู</h2>
+              <span style={{ color: '#999', fontSize: '0.9rem' }}>👆 เลื่อนดูรูปเพิ่ม →</span>
+            </div>
             <div className="config-list">
               {puzzleConfigs.map(config => (
                 <div 

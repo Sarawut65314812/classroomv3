@@ -64,13 +64,39 @@
 }
 
 .image-gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  display: flex;
   gap: 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 10px 5px 25px 5px;
   margin-bottom: 20px;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch; /* สำหรับ iOS */
+}
+
+/* Custom scrollbar สำหรับเบราว์เซอร์ */
+.image-gallery::-webkit-scrollbar {
+  height: 12px;
+}
+
+.image-gallery::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.image-gallery::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+  border-radius: 10px;
+}
+
+.image-gallery::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #FF5252 0%, #FF7043 100%);
 }
 
 .gallery-item {
+  min-width: 200px;
+  max-width: 200px;
+  flex-shrink: 0;
   border: 3px solid #e0e0e0;
   border-radius: 16px;
   overflow: hidden;
@@ -80,14 +106,18 @@
 }
 
 .gallery-item:hover {
-  transform: translateY(-8px);
+  transform: translateY(-8px) scale(1.05);
   box-shadow: 0 8px 24px rgba(0,0,0,0.15);
   border-color: #FF6B6B;
 }
 
+.gallery-item:active {
+  transform: translateY(-4px) scale(1.02);
+}
+
 .gallery-item img {
   width: 100%;
-  height: 180px;
+  height: 200px;
   object-fit: cover;
   display: block;
 }
@@ -99,6 +129,35 @@
   font-weight: 600;
   color: #555;
   background: #f9f9f9;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.blank-paper-item {
+  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+  border-color: #4CAF50 !important;
+}
+
+.blank-paper-item:hover {
+  border-color: #45a049 !important;
+  box-shadow: 0 8px 24px rgba(76, 175, 80, 0.25);
+}
+
+.blank-paper-preview {
+  width: 100%;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+}
+
+.blank-paper-item span {
+  background: linear-gradient(135deg, #66BB6A 0%, #4CAF50 100%);
+  color: white;
+  font-weight: 700;
 }
 
 .divider {
@@ -199,6 +258,7 @@
   border-radius: 8px;
   cursor: crosshair;
   touch-action: none;
+  background: white;
 }
 
 .mascot {

@@ -3,12 +3,14 @@ import { Stage, Layer, Line, Image as KonvaImage } from 'react-konva'
 import Toolbox from '../../components/Toolbox'
 import { audioManager } from '../../utils/audio'
 import { getImages } from '../../services/storage'
+import { defaultColoringImages } from '../../config/defaultImages'
 import './PlayColoring.css'
 
 interface LineData {
   points: number[]
   stroke: string
   strokeWidth: number
+  isEraser?: boolean
 }
 
 function PlayColoring() {
@@ -25,9 +27,10 @@ function PlayColoring() {
   const stageRef = useRef<any>(null)
 
   useEffect(() => {
-    // Load images from teacher
-    const images = getImages().filter(img => img.category === 'coloring')
-    setColoringImages(images)
+    // Load images from teacher and default images
+    const teacherImages = getImages().filter(img => img.category === 'coloring')
+    const allImages = [...defaultColoringImages, ...teacherImages]
+    setColoringImages(allImages)
   }, [])
 
   // Play/Pause background music
@@ -46,9 +49,13 @@ function PlayColoring() {
   const handleMouseDown = (e: any) => {
     setIsDrawing(true)
     const pos = e.target.getStage().getPointerPosition()
-    const color = isEraser ? '#FFFFFF' : currentColor
     const size = isEraser ? brushSize * 2 : brushSize
-    setLines([...lines, { points: [pos.x, pos.y], stroke: color, strokeWidth: size }])
+    setLines([...lines, { 
+      points: [pos.x, pos.y], 
+      stroke: currentColor, 
+      strokeWidth: size,
+      isEraser: isEraser // เพิ่ม flag เพื่อระบุว่าเป็นยางลบ
+    }])
     audioManager.playClick()
   }
 
@@ -156,24 +163,43 @@ function PlayColoring() {
         </div>
 
         <div className="coloring-setup">
-          {coloringImages.length > 0 && (
-            <div className="setup-section">
-              <h2>🖼️ เลือกรูปจากครู</h2>
-              <div className="image-gallery">
-                {coloringImages.map(img => (
-                  <div 
-                    key={img.id} 
-                    className="gallery-item"
-                    onClick={() => handleSelectImage(img.url)}
-                  >
-                    <img src={img.url} alt={img.name} />
-                    <span>{img.name}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="divider">หรือ</div>
+          <div className="setup-section">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
+              <h2 style={{ margin: 0 }}>🖼️ เลือกรูป</h2>
+              <span style={{ color: '#999', fontSize: '0.9rem' }}>👆 เลื่อนดูรูปเพิ่ม →</span>
             </div>
-          )}
+            <div className="image-gallery">
+              {/* กระดาษเปล่า - การ์ดแรก */}
+              <div 
+                className="gallery-item blank-paper-item"
+                onClick={() => {
+                  setImage(null)
+                  setLines([])
+                  setIsStarted(true)
+                  setShowOutline(false)
+                  audioManager.playClick()
+                }}
+              >
+                <div className="blank-paper-preview">
+                  <span style={{ fontSize: '4rem' }}>📄</span>
+                </div>
+                <span>กระดาษเปล่า</span>
+              </div>
+
+              {/* รูปจากครู */}
+              {coloringImages.map(img => (
+                <div 
+                  key={img.id} 
+                  className="gallery-item"
+                  onClick={() => handleSelectImage(img.url)}
+                >
+                  <img src={img.url} alt={img.name} />
+                  <span>{img.name}</span>
+                </div>
+              ))}
+            </div>
+            <div className="divider">หรือ</div>
+          </div>
 
           <div className="setup-section">
             <h2>📤 อัปโหลดรูปของคุณเอง</h2>
@@ -189,13 +215,6 @@ function PlayColoring() {
               <span className="hint">รองรับ JPG, PNG</span>
             </label>
           </div>
-
-          {coloringImages.length === 0 && (
-            <div className="no-images-hint">
-              <p>💡 ยังไม่มีรูประบายสีจากครู</p>
-              <small>อัปโหลดรูปของคุณเองได้เลย</small>
-            </div>
-          )}
         </div>
       </div>
     )
@@ -243,6 +262,7 @@ function PlayColoring() {
             ref={stageRef}
             className="drawing-stage"
           >
+            {/* Layer 1: รูปพื้นหลัง (ไม่ถูกลบ) */}
             <Layer>
               {image && showOutline && (
                 <KonvaImage
@@ -252,16 +272,20 @@ function PlayColoring() {
                   opacity={0.3}
                 />
               )}
+            </Layer>
+            
+            {/* Layer 2: เส้นวาด (ลบได้) */}
+            <Layer>
               {lines.map((line, i) => (
                 <Line
                   key={i}
                   points={line.points}
-                  stroke={line.stroke}
+                  stroke={line.isEraser ? 'white' : line.stroke}
                   strokeWidth={line.strokeWidth}
                   tension={0.5}
                   lineCap="round"
                   lineJoin="round"
-                  globalCompositeOperation="source-over"
+                  globalCompositeOperation={line.isEraser ? 'destination-out' : 'source-over'}
                 />
               ))}
             </Layer>
