@@ -53,3 +53,62 @@ export const submitWork = async (workData: any) => {
   const response = await api.post('/submit', workData)
   return response.data
 }
+
+// === Puzzle APIs ===
+
+export interface PuzzleScore {
+  studentName?: string
+  difficulty: 'easy' | 'medium' | 'hard'
+  timeSeconds: number
+  moves: number
+  completed: boolean
+  puzzleConfigId?: string
+}
+
+export interface PuzzleConfig {
+  id?: string
+  name: string
+  imageUrl: string
+  difficulty: 'easy' | 'medium' | 'hard'
+  createdBy?: string
+}
+
+// Save puzzle score
+export const savePuzzleScore = async (scoreData: PuzzleScore) => {
+  const response = await api.post('/puzzle/score', scoreData)
+  return response.data
+}
+
+// Get puzzle leaderboard
+export const getPuzzleLeaderboard = async (difficulty?: string, limit: number = 10) => {
+  const params = new URLSearchParams()
+  if (difficulty) params.append('difficulty', difficulty)
+  params.append('limit', limit.toString())
+  
+  const response = await api.get(`/puzzle/leaderboard?${params}`)
+  return response.data
+}
+
+// Get puzzle statistics
+export const getPuzzleStats = async () => {
+  const response = await api.get('/puzzle/stats')
+  return response.data
+}
+
+// Save puzzle configuration (Teacher)
+export const savePuzzleConfig = async (config: PuzzleConfig) => {
+  const response = await api.post('/puzzle/config', config)
+  return response.data
+}
+
+// Get all puzzle configurations
+export const getPuzzleConfigs = async () => {
+  const response = await api.get('/puzzle/configs')
+  return response.data
+}
+
+// Delete puzzle configuration
+export const deletePuzzleConfig = async (configId: string) => {
+  const response = await api.delete(`/puzzle/config/${configId}`)
+  return response.data
+}

@@ -1,60 +1,36 @@
-import { useState, useEffect } from 'react'
 import { DndProvider } from 'react-dnd'
 import { HTML5Backend } from 'react-dnd-html5-backend'
 import { TouchBackend } from 'react-dnd-touch-backend'
 import PuzzleBoard from '../../components/PuzzleBoard'
-import { audioManager } from '../../utils/audio'
-import { getPuzzleConfigs } from '../../services/storage'
+import { usePuzzle } from '../../hooks/usePuzzle'
 import './PlayPuzzle.css'
 
 // Detect touch device
 const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0
 
 function PlayPuzzle() {
-  const [difficulty, setDifficulty] = useState<'easy' | 'medium' | 'hard'>('easy')
-  const [imageUrl, setImageUrl] = useState<string>('')
-  const [started, setStarted] = useState(false)
-  const [puzzleConfigs, setPuzzleConfigs] = useState<any[]>([])
-  const [selectedConfig, setSelectedConfig] = useState<string>('')
+  const {
+    difficulty,
+    imageUrl,
+    started,
+    puzzleConfigs,
+    selectedConfig,
+    isLoading,
+    error,
+    toast,
+    setDifficulty,
+    handleImageUpload,
+    handleConfigSelect,
+    handleStart,
+    setStarted,
+    clearToast,
+  } = usePuzzle()
 
-  useEffect(() => {
-    const configs = getPuzzleConfigs()
-    setPuzzleConfigs(configs)
-  }, [])
-
-  const handleDifficultySelect = (level: 'easy' | 'medium' | 'hard') => {
-    setDifficulty(level)
-    audioManager.playClick()
-  }
-
-  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const onFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (file) {
-      const reader = new FileReader()
-      reader.onload = (event) => {
-        setImageUrl(event.target?.result as string)
-      }
-      reader.readAsDataURL(file)
+      await handleImageUpload(file)
     }
-  }
-
-  const handleConfigSelect = (configId: string) => {
-    const config = puzzleConfigs.find(c => c.id === configId)
-    if (config) {
-      setSelectedConfig(configId)
-      setImageUrl(config.imageUrl)
-      setDifficulty(config.difficulty)
-      audioManager.playClick()
-    }
-  }
-
-  const handleStart = () => {
-    if (!imageUrl) {
-      // Use default image if none uploaded
-      setImageUrl('https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=600&h=400&fit=crop')
-    }
-    setStarted(true)
-    audioManager.playClick()
   }
 
   if (started && imageUrl) {
@@ -73,8 +49,24 @@ function PlayPuzzle() {
     )
   }
 
+  // Loading Overlay
+  if (isLoading) {
+    return (
+      <div className="loading-overlay">
+        <div className="loading-spinner" />
+      </div>
+    )
+  }
+
   return (
     <div className="puzzle-setup">
+      {/* Toast Notification */}
+      {toast && (
+        <div className={`toast ${toast.type}`} onClick={clearToast}>
+          {toast.message}
+        </div>
+      )}
+
       <div className="setup-header">
         <h1>🧩 เกมจิ๊กซอว์</h1>
         <button className="back-btn" onClick={() => window.history.back()}>
@@ -111,20 +103,37 @@ function PlayPuzzle() {
             <input
               type="file"
               accept="image/*"
-              onChange={handleImageUpload}
+              onChange={onFileChange}
               id="puzzle-upload"
               className="file-input-hidden"
+              disabled={isLoading}
             />
-            <label htmlFor="puzzle-upload" className="upload-label">
+            <label 
+              htmlFor="puzzle-upload" 
+              className={`upload-label ${isLoading ? 'loading' : ''} ${error ? 'error' : ''}`}
+            >
               {imageUrl ? (
-                <img src={imageUrl} alt="Preview" className="preview-image" />
+                <img 
+                  src={imageUrl} 
+                  alt="Preview" 
+                  className={`preview-image ${isLoading ? 'loading' : ''}`}
+                  loading="lazy"
+                />
               ) : (
                 <div className="upload-placeholder">
                   <span className="upload-icon">📸</span>
                   <p>คลิกเพื่ออัปโหลดรูป</p>
+                  <p style={{ fontSize: '0.9rem', color: '#999', marginTop: '8px' }}>
+                    JPG, PNG, GIF หรือ WEBP (สูงสุด 10MB)
+                  </p>
                 </div>
               )}
             </label>
+            {error && (
+              <p style={{ color: '#ef4444', marginTop: '10px', textAlign: 'center' }}>
+                ⚠️ {error}
+              </p>
+            )}
           </div>
         </div>
 
@@ -133,7 +142,9 @@ function PlayPuzzle() {
           <div className="difficulty-buttons">
             <button
               className={`difficulty-btn ${difficulty === 'easy' ? 'active' : ''}`}
-              onClick={() => handleDifficultySelect('easy')}
+              onClick={() => setDifficulty('easy')}
+              disabled={isLoading}
+              aria-label="เลือกระดับง่าย"
             >
               <div className="difficulty-icon">😊</div>
               <div className="difficulty-name">ง่าย</div>
@@ -142,7 +153,9 @@ function PlayPuzzle() {
             
             <button
               className={`difficulty-btn ${difficulty === 'medium' ? 'active' : ''}`}
-              onClick={() => handleDifficultySelect('medium')}
+              onClick={() => setDifficulty('medium')}
+              disabled={isLoading}
+              aria-label="เลือกระดับปานกลาง"
             >
               <div className="difficulty-icon">🤔</div>
               <div className="difficulty-name">ปานกลาง</div>
@@ -151,7 +164,9 @@ function PlayPuzzle() {
             
             <button
               className={`difficulty-btn ${difficulty === 'hard' ? 'active' : ''}`}
-              onClick={() => handleDifficultySelect('hard')}
+              onClick={() => setDifficulty('hard')}
+              disabled={isLoading}
+              aria-label="เลือกระดับยาก"
             >
               <div className="difficulty-icon">🤯</div>
               <div className="difficulty-name">ยาก</div>
@@ -160,8 +175,13 @@ function PlayPuzzle() {
           </div>
         </div>
 
-        <button className="start-btn" onClick={handleStart}>
-          🎮 เริ่มเล่น!
+        <button 
+          className={`start-btn ${isLoading ? 'loading' : ''}`}
+          onClick={handleStart}
+          disabled={isLoading}
+          aria-label="เริ่มเล่นเกมจิ๊กซอว์"
+        >
+          {isLoading ? 'กำลังโหลด...' : '🎮 เริ่มเล่น!'}
         </button>
       </div>
     </div>

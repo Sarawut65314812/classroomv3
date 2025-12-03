@@ -8,6 +8,44 @@ import fs from 'fs'
 const app = express()
 const PORT = process.env.PORT || 5000
 
+// TypeScript Interfaces
+interface PuzzleScore {
+  id: string
+  studentName: string
+  difficulty: 'easy' | 'medium' | 'hard'
+  timeSeconds: number
+  moves: number
+  completed: boolean
+  timestamp: string
+  puzzleConfigId?: string
+}
+
+interface PuzzleConfig {
+  id: string
+  name: string
+  imageUrl: string
+  difficulty: 'easy' | 'medium' | 'hard'
+  createdBy: string
+  createdAt: string
+}
+
+interface Activity {
+  id: string
+  type: string
+  name: string
+  config: any
+  createdAt: string
+}
+
+interface Submission {
+  id: string
+  activityId: string
+  studentName: string
+  score: number
+  data: any
+  submittedAt: string
+}
+
 // Middleware
 app.use(cors())
 app.use(express.json())
@@ -46,9 +84,11 @@ const upload = multer({
 })
 
 // In-memory storage (replace with database in production)
-let activities: any[] = []
+let activities: Activity[] = []
 let gallery: any[] = []
-let submissions: any[] = []
+let submissions: Submission[] = []
+let puzzleScores: PuzzleScore[] = []
+let puzzleConfigs: PuzzleConfig[] = []
 
 // Routes
 
@@ -137,7 +177,7 @@ app.get('/api/activity/:id/results', (req: Request, res: Response) => {
 // Submit student work
 app.post('/api/submit', (req: Request, res: Response) => {
   try {
-    const submission = {
+    const submission: Submission = {
       id: Date.now().toString(),
       ...req.body,
       submittedAt: new Date().toISOString()
@@ -149,6 +189,170 @@ app.post('/api/submit', (req: Request, res: Response) => {
     res.status(500).json({ error: 'Failed to submit work' })
   }
 })
+
+// === Puzzle-specific APIs ===
+
+// Save puzzle score
+app.post('/api/puzzle/score', (req: Request, res: Response) => {
+  try {
+    const scoreData: PuzzleScore = {
+      id: Date.now().toString(),
+      studentName: req.body.studentName || 'Anonymous',
+      difficulty: req.body.difficulty,
+      timeSeconds: req.body.timeSeconds,
+      moves: req.body.moves,
+      completed: req.body.completed,
+      timestamp: new Date().toISOString(),
+      puzzleConfigId: req.body.puzzleConfigId
+    }
+    
+    puzzleScores.push(scoreData)
+    res.json({ 
+      message: 'Score saved successfully', 
+      score: scoreData,
+      rank: calculateRank(scoreData)
+    })
+  } catch (error) {
+    console.error('Save score error:', error)
+    res.status(500).json({ error: 'Failed to save score' })
+  }
+})
+
+// Get puzzle leaderboard
+app.get('/api/puzzle/leaderboard', (req: Request, res: Response) => {
+  try {
+    const { difficulty, limit = '10' } = req.query
+    
+    let filteredScores = puzzleScores.filter(s => s.completed)
+    
+    if (difficulty) {
+      filteredScores = filteredScores.filter(s => s.difficulty === difficulty)
+    }
+    
+    // Sort by time (ascending) and then by moves (ascending)
+    const sortedScores = filteredScores.sort((a, b) => {
+      if (a.timeSeconds !== b.timeSeconds) {
+        return a.timeSeconds - b.timeSeconds
+      }
+      return a.moves - b.moves
+    })
+    
+    const topScores = sortedScores.slice(0, parseInt(limit as string))
+    
+    res.json({
+      scores: topScores,
+      total: filteredScores.length
+    })
+  } catch (error) {
+    console.error('Get leaderboard error:', error)
+    res.status(500).json({ error: 'Failed to get leaderboard' })
+  }
+})
+
+// Get puzzle statistics
+app.get('/api/puzzle/stats', (req: Request, res: Response) => {
+  try {
+    const completedPuzzles = puzzleScores.filter(s => s.completed)
+    
+    const stats = {
+      totalPlayed: puzzleScores.length,
+      totalCompleted: completedPuzzles.length,
+      completionRate: puzzleScores.length > 0 
+        ? (completedPuzzles.length / puzzleScores.length * 100).toFixed(1) 
+        : '0',
+      byDifficulty: {
+        easy: {
+          played: puzzleScores.filter(s => s.difficulty === 'easy').length,
+          completed: completedPuzzles.filter(s => s.difficulty === 'easy').length
+        },
+        medium: {
+          played: puzzleScores.filter(s => s.difficulty === 'medium').length,
+          completed: completedPuzzles.filter(s => s.difficulty === 'medium').length
+        },
+        hard: {
+          played: puzzleScores.filter(s => s.difficulty === 'hard').length,
+          completed: completedPuzzles.filter(s => s.difficulty === 'hard').length
+        }
+      },
+      averageTime: completedPuzzles.length > 0
+        ? Math.round(completedPuzzles.reduce((sum, s) => sum + s.timeSeconds, 0) / completedPuzzles.length)
+        : 0,
+      averageMoves: completedPuzzles.length > 0
+        ? Math.round(completedPuzzles.reduce((sum, s) => sum + s.moves, 0) / completedPuzzles.length)
+        : 0
+    }
+    
+    res.json(stats)
+  } catch (error) {
+    console.error('Get stats error:', error)
+    res.status(500).json({ error: 'Failed to get statistics' })
+  }
+})
+
+// Save puzzle configuration (Teacher)
+app.post('/api/puzzle/config', (req: Request, res: Response) => {
+  try {
+    const config: PuzzleConfig = {
+      id: Date.now().toString(),
+      name: req.body.name,
+      imageUrl: req.body.imageUrl,
+      difficulty: req.body.difficulty,
+      createdBy: req.body.createdBy || 'Teacher',
+      createdAt: new Date().toISOString()
+    }
+    
+    puzzleConfigs.push(config)
+    res.json({ 
+      message: 'Puzzle configuration saved', 
+      config 
+    })
+  } catch (error) {
+    console.error('Save config error:', error)
+    res.status(500).json({ error: 'Failed to save configuration' })
+  }
+})
+
+// Get all puzzle configurations
+app.get('/api/puzzle/configs', (req: Request, res: Response) => {
+  try {
+    res.json(puzzleConfigs)
+  } catch (error) {
+    console.error('Get configs error:', error)
+    res.status(500).json({ error: 'Failed to get configurations' })
+  }
+})
+
+// Delete puzzle configuration
+app.delete('/api/puzzle/config/:id', (req: Request, res: Response) => {
+  try {
+    const { id } = req.params
+    const index = puzzleConfigs.findIndex(c => c.id === id)
+    
+    if (index === -1) {
+      return res.status(404).json({ error: 'Configuration not found' })
+    }
+    
+    puzzleConfigs.splice(index, 1)
+    res.json({ message: 'Configuration deleted successfully' })
+  } catch (error) {
+    console.error('Delete config error:', error)
+    res.status(500).json({ error: 'Failed to delete configuration' })
+  }
+})
+
+// Helper function to calculate rank
+function calculateRank(newScore: PuzzleScore): number {
+  const sameLevel = puzzleScores
+    .filter(s => s.difficulty === newScore.difficulty && s.completed)
+    .sort((a, b) => {
+      if (a.timeSeconds !== b.timeSeconds) {
+        return a.timeSeconds - b.timeSeconds
+      }
+      return a.moves - b.moves
+    })
+  
+  return sameLevel.findIndex(s => s.id === newScore.id) + 1
+}
 
 // Health check
 app.get('/api/health', (req: Request, res: Response) => {
