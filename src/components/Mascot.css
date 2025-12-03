@@ -1,0 +1,297 @@
+.mascot-container {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 15px;
+  animation: slideInFromRight 0.5s ease-out;
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.mascot-avatar {
+  width: 80px;
+  height: 80px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  position: relative;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.mascot-avatar:hover {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.mascot-avatar:active {
+  transform: scale(0.95);
+}
+
+/* Fox Design */
+.mascot-fox {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.fox-ear {
+  position: absolute;
+  width: 25px;
+  height: 35px;
+  background: linear-gradient(135deg, #FF8C42 0%, #FF6B35 100%);
+  border-radius: 50% 50% 0 0;
+  top: -5px;
+}
+
+.fox-ear-left {
+  left: 10px;
+  transform: rotate(-20deg);
+}
+
+.fox-ear-right {
+  right: 10px;
+  transform: rotate(20deg);
+}
+
+.fox-ear::after {
+  content: '';
+  position: absolute;
+  width: 15px;
+  height: 20px;
+  background: #FFE5D9;
+  border-radius: 50% 50% 0 0;
+  left: 50%;
+  top: 5px;
+  transform: translateX(-50%);
+}
+
+.fox-face {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #FF8C42 0%, #FF6B35 100%);
+  border-radius: 50%;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+}
+
+.fox-face::before {
+  content: '';
+  position: absolute;
+  width: 35px;
+  height: 25px;
+  background: #FFE5D9;
+  border-radius: 50%;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.fox-eyes {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+}
+
+.fox-eye {
+  width: 8px;
+  height: 8px;
+  background: #333;
+  border-radius: 50%;
+  animation: blink 4s infinite;
+}
+
+@keyframes blink {
+  0%, 48%, 52%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.1); }
+}
+
+.fox-nose {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #333;
+  border-radius: 50%;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.fox-mouth {
+  position: absolute;
+  width: 16px;
+  height: 8px;
+  border: 2px solid #333;
+  border-top: none;
+  border-radius: 0 0 50% 50%;
+  top: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Message Bubble */
+.mascot-message-bubble {
+  position: relative;
+  background: white;
+  border-radius: 20px;
+  padding: 12px 18px;
+  max-width: 200px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  animation: bubblePop 0.3s ease-out;
+  border: 3px solid #FF8C42;
+}
+
+@keyframes bubblePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(10px);
+  }
+  60% {
+    transform: scale(1.05) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.mascot-message-bubble p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #333;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.bubble-arrow {
+  position: absolute;
+  bottom: -12px;
+  right: 25px;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 12px solid #FF8C42;
+}
+
+.bubble-arrow::before {
+  content: '';
+  position: absolute;
+  top: -15px;
+  left: -8px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 10px solid white;
+}
+
+/* Close Button */
+.mascot-close-btn {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 28px;
+  height: 28px;
+  background: #ef4444;
+  color: white;
+  border: 2px solid white;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.mascot-close-btn:hover {
+  background: #dc2626;
+  transform: rotate(90deg);
+}
+
+/* Toggle Button (when hidden) */
+.mascot-toggle-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #FF8C42 0%, #FF6B35 100%);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+  transition: all 0.3s ease;
+  z-index: 999;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+  }
+  50% {
+    box-shadow: 0 4px 25px rgba(255, 107, 53, 0.6);
+  }
+}
+
+.mascot-toggle-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(255, 107, 53, 0.6);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .mascot-container {
+    bottom: 20px;
+    right: 20px;
+  }
+
+  .mascot-avatar {
+    width: 70px;
+    height: 70px;
+  }
+
+  .mascot-message-bubble {
+    max-width: 160px;
+    padding: 10px 15px;
+    font-size: 0.85rem;
+  }
+
+  .mascot-toggle-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+    bottom: 20px;
+    right: 20px;
+  }
+}

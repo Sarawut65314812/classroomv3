@@ -3,6 +3,7 @@ import { HTML5Backend } from 'react-dnd-html5-backend'
 import { TouchBackend } from 'react-dnd-touch-backend'
 import { useEffect } from 'react'
 import PuzzleBoard from '../../components/PuzzleBoard'
+import Mascot from '../../components/Mascot'
 import { usePuzzle } from '../../hooks/usePuzzle'
 import { audioManager } from '../../utils/audio'
 import './PlayPuzzle.css'
@@ -82,6 +83,15 @@ function PlayPuzzle() {
             </div>
           </div>
           <PuzzleBoard imageUrl={imageUrl} difficulty={difficulty} />
+          <Mascot 
+            messages={[
+              'ลากชิ้นส่วนมาต่อกันนะ! 🧩',
+              'เก่งมาก! อีกนิดเดียว! ⭐',
+              'คิดดีๆ ว่าชิ้นไหนเข้ากัน 🤔',
+              'ใจเย็นๆ ทำได้แน่นอน! 💪',
+              'สนุกไหม? เล่นต่อเลย! 😊'
+            ]}
+          />
         </div>
       </DndProvider>
     )

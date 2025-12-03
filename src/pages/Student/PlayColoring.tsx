@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect } from 'react'
 import { Stage, Layer, Line, Image as KonvaImage } from 'react-konva'
 import Toolbox from '../../components/Toolbox'
+import Mascot from '../../components/Mascot'
 import { audioManager } from '../../utils/audio'
 import { getImages } from '../../services/storage'
 import './PlayColoring.css'
@@ -269,10 +270,16 @@ function PlayColoring() {
         </div>
       </div>
 
-      <div className="mascot">
-        <div className="mascot-avatar">🦊</div>
-        <div className="mascot-speech">วาดสวย ๆ นะ!</div>
-      </div>
+      <Mascot 
+        messages={[
+          'วาดสวยๆ นะ! 🎨',
+          'สีสันสวยมาก! 🌈',
+          'ชอบสีที่เลือกเลย! ✨',
+          'ฝีมือดีจัง! 👏',
+          'ทำได้ดีมาก! 💖',
+          'สนุกไหม? 😊'
+        ]}
+      />
     </div>
   )
 }
