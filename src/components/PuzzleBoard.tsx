@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
-import { useDrag, useDrop } from 'react-dnd'
+import { useDrag, useDrop, useDragLayer } from 'react-dnd'
+import { getEmptyImage } from 'react-dnd-html5-backend'
 import { audioManager } from '../utils/audio'
 import './PuzzleBoard.css'
 
@@ -172,6 +173,7 @@ function PuzzleBoard({ imageUrl, difficulty }: PuzzleBoardProps) {
 
   return (
     <div className="puzzle-board-container">
+      <CustomDragLayer pieces={pieces} />
       <div className="puzzle-controls">
         <button
           className="hint-btn"
@@ -261,6 +263,65 @@ function PuzzleBoard({ imageUrl, difficulty }: PuzzleBoardProps) {
   )
 }
 
+// Custom Drag Layer สำหรับแสดงรูปตอนลาก
+interface CustomDragLayerProps {
+  pieces: PuzzlePiece[]
+}
+
+function CustomDragLayer({ pieces }: CustomDragLayerProps) {
+  const { isDragging, item, currentOffset } = useDragLayer((monitor) => ({
+    isDragging: monitor.isDragging(),
+    item: monitor.getItem(),
+    currentOffset: monitor.getSourceClientOffset()
+  }))
+
+  if (!isDragging || !currentOffset || !item) {
+    return null
+  }
+
+  // หารูปชิ้นส่วนที่กำลังลาก
+  const piece = pieces.find(p => p.id === item.pieceId)
+  if (!piece) return null
+
+  return (
+    <div
+      style={{
+        position: 'fixed',
+        pointerEvents: 'none',
+        zIndex: 9999,
+        left: 0,
+        top: 0,
+        width: '100%',
+        height: '100%'
+      }}
+    >
+      <div
+        style={{
+          position: 'absolute',
+          left: currentOffset.x,
+          top: currentOffset.y,
+          transform: 'translate(-50%, -50%)',
+          opacity: 0.8
+        }}
+      >
+        <img
+          src={piece.imageData}
+          alt="Dragging piece"
+          style={{
+            width: '120px',
+            height: '120px',
+            objectFit: 'cover',
+            borderRadius: '8px',
+            boxShadow: '0 5px 15px rgba(0,0,0,0.3)',
+            border: '3px solid #667eea'
+          }}
+          draggable={false}
+        />
+      </div>
+    </div>
+  )
+}
+
 // ช่องในกระดานจิ๊กซอว์
 interface PuzzleSlotProps {
   position: number
@@ -298,7 +359,7 @@ function PuzzleSlot({ position, piece, movePiece, removePiece, showHint, isCorre
   }), [position])
 
   // ทำให้ชิ้นที่อยู่ในช่องลากได้
-  const [{ isDragging }, drag] = useDrag(() => ({
+  const [{ isDragging }, drag, preview] = useDrag(() => ({
     type: 'PUZZLE_PIECE',
     item: piece ? { pieceId: piece.id, correctPosition: piece.correctPosition } : null,
     canDrag: () => piece !== undefined,
@@ -306,6 +367,11 @@ function PuzzleSlot({ position, piece, movePiece, removePiece, showHint, isCorre
       isDragging: monitor.isDragging()
     })
   }), [piece])
+
+  // ซ่อน default preview image
+  useEffect(() => {
+    preview(getEmptyImage(), { captureDraggingState: true })
+  }, [preview])
 
   const combinedRef = (node: HTMLDivElement | null) => {
     drag(node)
@@ -350,13 +416,18 @@ interface DraggablePieceProps {
 }
 
 function DraggablePiece({ piece, showHint }: DraggablePieceProps) {
-  const [{ isDragging }, drag] = useDrag(() => ({
+  const [{ isDragging }, drag, preview] = useDrag(() => ({
     type: 'PUZZLE_PIECE',
     item: { pieceId: piece.id, correctPosition: piece.correctPosition },
     collect: (monitor) => ({
       isDragging: monitor.isDragging()
     })
   }), [piece.id, piece.correctPosition])
+
+  // ซ่อน default preview image
+  useEffect(() => {
+    preview(getEmptyImage(), { captureDraggingState: true })
+  }, [preview])
 
   return (
     <div
