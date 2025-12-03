@@ -82,6 +82,11 @@ function PlayPuzzle() {
             </div>
           </div>
           <PuzzleBoard imageUrl={imageUrl} difficulty={difficulty} />
+          
+          <div className="mascot">
+            <div className="mascot-avatar">🦊</div>
+            <div className="mascot-speech">ต่อให้สำเร็จนะ!</div>
+          </div>
         </div>
       </DndProvider>
     )
@@ -221,6 +226,11 @@ function PlayPuzzle() {
         >
           {isLoading ? 'กำลังโหลด...' : '🎮 เริ่มเล่น!'}
         </button>
+      </div>
+
+      <div className="mascot">
+        <div className="mascot-avatar">🦊</div>
+        <div className="mascot-speech">ต่อจิ๊กซอว์สนุกนะ!</div>
       </div>
     </div>
   )

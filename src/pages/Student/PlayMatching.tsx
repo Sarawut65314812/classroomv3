@@ -88,6 +88,11 @@ function PlayMatching() {
           pairs={storedPairs.length > 0 ? storedPairs : samplePairs[difficulty]}
           onComplete={handleComplete}
         />
+        
+        <div className="mascot">
+          <div className="mascot-avatar">🦊</div>
+          <div className="mascot-speech">จับคู่ให้ถูกต้องนะ!</div>
+        </div>
       </div>
     )
   }
@@ -142,6 +147,11 @@ function PlayMatching() {
         <button className="start-btn" onClick={handleStart}>
           🎮 เริ่มเล่น!
         </button>
+      </div>
+
+      <div className="mascot">
+        <div className="mascot-avatar">🦊</div>
+        <div className="mascot-speech">จับคู่ให้ถูกต้องนะ!</div>
       </div>
     </div>
   )

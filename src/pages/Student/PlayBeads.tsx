@@ -104,6 +104,11 @@ function PlayBeads() {
           baskets={mode === 'basket' ? sampleBaskets : []}
           onComplete={handleComplete}
         />
+        
+        <div className="mascot">
+          <div className="mascot-avatar">🦊</div>
+          <div className="mascot-speech">{mode === 'sequence' ? 'แตะตามหมายเลขนะ!' : 'ลากใส่ตะกร้าที่ถูกนะ!'}</div>
+        </div>
       </div>
     )
   }
@@ -160,6 +165,11 @@ function PlayBeads() {
         <button className="start-btn" onClick={handleStart}>
           🎮 เริ่มเล่น!
         </button>
+      </div>
+
+      <div className="mascot">
+        <div className="mascot-avatar">🦊</div>
+        <div className="mascot-speech">ลากลูกปัดสนุก ๆ นะ!</div>
       </div>
     </div>
   )
