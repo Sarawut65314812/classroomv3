@@ -2,9 +2,12 @@
 class AudioManager {
   private enabled: boolean = true
   private audioCache: Map<string, HTMLAudioElement> = new Map()
+  private backgroundMusic: HTMLAudioElement | null = null
+  private bgMusicEnabled: boolean = true
 
   constructor() {
     this.preloadSounds()
+    this.loadBackgroundMusic()
   }
 
   private preloadSounds() {
@@ -12,6 +15,17 @@ class AudioManager {
     this.loadSound('correct', '/sounds/correct.wav')
     this.loadSound('fail', '/sounds/fail.wav')
     this.loadSound('endgame', '/sounds/endgame.wav')
+  }
+
+  private loadBackgroundMusic() {
+    try {
+      this.backgroundMusic = new Audio('/sounds/Background.mp3')
+      this.backgroundMusic.loop = true
+      this.backgroundMusic.volume = 0.15 // เสียงเบาๆ 15%
+      this.backgroundMusic.preload = 'auto'
+    } catch (error) {
+      console.warn('Failed to load background music:', error)
+    }
   }
 
   private loadSound(key: string, path: string) {
@@ -73,6 +87,48 @@ class AudioManager {
 
   setEnabled(enabled: boolean) {
     this.enabled = enabled
+  }
+
+  // Background Music Controls
+  playBackgroundMusic() {
+    if (!this.bgMusicEnabled || !this.backgroundMusic) return
+    
+    this.backgroundMusic.play().catch(err => {
+      console.warn('Background music play failed:', err)
+    })
+  }
+
+  pauseBackgroundMusic() {
+    if (this.backgroundMusic) {
+      this.backgroundMusic.pause()
+    }
+  }
+
+  stopBackgroundMusic() {
+    if (this.backgroundMusic) {
+      this.backgroundMusic.pause()
+      this.backgroundMusic.currentTime = 0
+    }
+  }
+
+  setBackgroundVolume(volume: number) {
+    if (this.backgroundMusic) {
+      this.backgroundMusic.volume = Math.max(0, Math.min(1, volume))
+    }
+  }
+
+  toggleBackgroundMusic() {
+    this.bgMusicEnabled = !this.bgMusicEnabled
+    if (this.bgMusicEnabled) {
+      this.playBackgroundMusic()
+    } else {
+      this.pauseBackgroundMusic()
+    }
+    return this.bgMusicEnabled
+  }
+
+  isBackgroundMusicPlaying(): boolean {
+    return this.backgroundMusic ? !this.backgroundMusic.paused : false
   }
 }
 

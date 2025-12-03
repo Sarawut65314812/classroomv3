@@ -29,6 +29,19 @@ function PlayShadow() {
     })))
   }, [])
 
+  // Play/Pause background music
+  useEffect(() => {
+    if (started) {
+      audioManager.playBackgroundMusic()
+    } else {
+      audioManager.pauseBackgroundMusic()
+    }
+
+    return () => {
+      audioManager.pauseBackgroundMusic()
+    }
+  }, [started])
+
   // ฟังก์ชันสับเปลี่ยนตำแหน่งเงาให้ไม่ทับกัน
   const shuffleShadowPositions = (items: ShadowItem[]): ShadowItem[] => {
     const shuffled = [...items]

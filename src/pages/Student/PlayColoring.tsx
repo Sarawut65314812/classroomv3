@@ -30,6 +30,19 @@ function PlayColoring() {
     setColoringImages(images)
   }, [])
 
+  // Play/Pause background music
+  useEffect(() => {
+    if (isStarted) {
+      audioManager.playBackgroundMusic()
+    } else {
+      audioManager.pauseBackgroundMusic()
+    }
+
+    return () => {
+      audioManager.pauseBackgroundMusic()
+    }
+  }, [isStarted])
+
   const handleMouseDown = (e: any) => {
     setIsDrawing(true)
     const pos = e.target.getStage().getPointerPosition()

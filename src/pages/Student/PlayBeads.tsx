@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import FloatingBeadsBoard from '../../components/FloatingBeadsBoard'
 import { audioManager } from '../../utils/audio'
 import './PlayBeads.css'
@@ -18,6 +18,19 @@ function PlayBeads() {
   const [started, setStarted] = useState(false)
   const [mode, setMode] = useState<'sequence' | 'basket'>('sequence')
   const [beadCount, setBeadCount] = useState(6)
+
+  // Play/Pause background music
+  useEffect(() => {
+    if (started) {
+      audioManager.playBackgroundMusic()
+    } else {
+      audioManager.pauseBackgroundMusic()
+    }
+
+    return () => {
+      audioManager.pauseBackgroundMusic()
+    }
+  }, [started])
 
   // Sample sequence for demo
   const sampleSequence = [0, 1, 2, 3, 4, 5]

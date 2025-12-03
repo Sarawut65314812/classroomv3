@@ -28,6 +28,19 @@ function PlayMatching() {
     })))
   }, [])
 
+  // Play/Pause background music
+  useEffect(() => {
+    if (started) {
+      audioManager.playBackgroundMusic()
+    } else {
+      audioManager.pauseBackgroundMusic()
+    }
+
+    return () => {
+      audioManager.pauseBackgroundMusic()
+    }
+  }, [started])
+
   // Sample pairs for demo (fallback)
   const samplePairs: { [key: string]: MatchPair[] } = {
     easy: [

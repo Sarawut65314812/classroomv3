@@ -1,8 +1,10 @@
 import { DndProvider } from 'react-dnd'
 import { HTML5Backend } from 'react-dnd-html5-backend'
 import { TouchBackend } from 'react-dnd-touch-backend'
+import { useEffect } from 'react'
 import PuzzleBoard from '../../components/PuzzleBoard'
 import { usePuzzle } from '../../hooks/usePuzzle'
+import { audioManager } from '../../utils/audio'
 import './PlayPuzzle.css'
 
 // Detect touch device
@@ -26,11 +28,29 @@ function PlayPuzzle() {
     clearToast,
   } = usePuzzle()
 
+  // เล่นเพลง background เมื่อเริ่มเกม
+  useEffect(() => {
+    if (started) {
+      audioManager.playBackgroundMusic()
+    } else {
+      audioManager.pauseBackgroundMusic()
+    }
+
+    // Cleanup: หยุดเพลงเมื่อออกจากหน้านี้
+    return () => {
+      audioManager.pauseBackgroundMusic()
+    }
+  }, [started])
+
   const onFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (file) {
       await handleImageUpload(file)
     }
+  }
+
+  const handleMusicToggle = () => {
+    audioManager.toggleBackgroundMusic()
   }
 
   if (started && imageUrl) {
@@ -39,9 +59,27 @@ function PlayPuzzle() {
         <div className="puzzle-page">
           <div className="puzzle-header">
             <h1>🧩 จิ๊กซอว์</h1>
-            <button className="back-btn" onClick={() => setStarted(false)}>
-              ← เริ่มใหม่
-            </button>
+            <div style={{ display: 'flex', gap: '10px' }}>
+              <button 
+                className="music-toggle-btn"
+                onClick={handleMusicToggle}
+                title={audioManager.isBackgroundMusicPlaying() ? 'ปิดเพลง' : 'เปิดเพลง'}
+                style={{
+                  padding: '10px 15px',
+                  background: 'rgba(255, 255, 255, 0.9)',
+                  border: '2px solid #667eea',
+                  borderRadius: '10px',
+                  cursor: 'pointer',
+                  fontSize: '1.2rem',
+                  transition: 'all 0.3s ease'
+                }}
+              >
+                {audioManager.isBackgroundMusicPlaying() ? '🔊' : '🔇'}
+              </button>
+              <button className="back-btn" onClick={() => setStarted(false)}>
+                ← เริ่มใหม่
+              </button>
+            </div>
           </div>
           <PuzzleBoard imageUrl={imageUrl} difficulty={difficulty} />
         </div>
