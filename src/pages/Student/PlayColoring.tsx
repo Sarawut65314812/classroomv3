@@ -24,6 +24,7 @@ function PlayColoring() {
   const [coloringImages, setColoringImages] = useState<any[]>([])
   const [isStarted, setIsStarted] = useState(false)
   const [canvasSize, setCanvasSize] = useState({ width: 1200, height: 800 })
+  const [isMusicPlaying, setIsMusicPlaying] = useState(true)
   const stageRef = useRef<any>(null)
 
   useEffect(() => {
@@ -98,6 +99,12 @@ function PlayColoring() {
       audioManager.playSuccess()
       alert('บันทึกภาพเรียบร้อย! 🎉')
     }
+  }
+
+  const toggleMusic = () => {
+    const isPlaying = audioManager.toggleBackgroundMusic()
+    setIsMusicPlaying(isPlaying)
+    audioManager.playClick()
   }
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -225,6 +232,9 @@ function PlayColoring() {
       <div className="coloring-header">
         <h1>🎨 ระบายสี</h1>
         <div className="header-actions">
+          <button className="music-btn" onClick={toggleMusic} title={isMusicPlaying ? 'ปิดเสียง' : 'เปิดเสียง'}>
+            {isMusicPlaying ? '🔊' : '🔇'}
+          </button>
           <button className="change-image-btn" onClick={() => setIsStarted(false)}>
             🖼️ เปลี่ยนรูป
           </button>

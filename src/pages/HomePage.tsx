@@ -12,7 +12,7 @@ function HomePage() {
   return (
     <div className="home-page">
       <Link to="/teacher" className="teacher-link">
-        👩‍🏫 หน้าครู
+        👩‍🏫 จัดการห้องเรียน
       </Link>
       
       <h1 className="home-title">🎨 ห้องเรียนสนุก 🎮</h1>

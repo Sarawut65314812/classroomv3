@@ -18,6 +18,7 @@ function PlayBeads() {
   const [started, setStarted] = useState(false)
   const [mode, setMode] = useState<'sequence' | 'basket'>('sequence')
   const [beadCount, setBeadCount] = useState(6)
+  const [isMusicPlaying, setIsMusicPlaying] = useState(true)
 
   // Play/Pause background music
   useEffect(() => {
@@ -88,14 +89,25 @@ function PlayBeads() {
     console.log('Completed with score:', score)
   }
 
+  const toggleMusic = () => {
+    const isPlaying = audioManager.toggleBackgroundMusic()
+    setIsMusicPlaying(isPlaying)
+    audioManager.playClick()
+  }
+
   if (started) {
     return (
       <div className="play-beads-page">
         <div className="beads-game-header">
           <h1>{mode === 'sequence' ? '🎯 แตะตามลำดับ' : '🧺 ลากใส่ตะกร้า'}</h1>
-          <button className="back-btn" onClick={() => setStarted(false)}>
-            ← เริ่มใหม่
-          </button>
+          <div style={{ display: 'flex', gap: '10px' }}>
+            <button className="music-btn" onClick={toggleMusic} title={isMusicPlaying ? 'ปิดเสียง' : 'เปิดเสียง'}>
+              {isMusicPlaying ? '🔊' : '🔇'}
+            </button>
+            <button className="back-btn" onClick={() => setStarted(false)}>
+              ← เริ่มใหม่
+            </button>
+          </div>
         </div>
         <FloatingBeadsBoard
           mode={mode}

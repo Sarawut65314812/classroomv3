@@ -1,7 +1,7 @@
 import { DndProvider } from 'react-dnd'
 import { HTML5Backend } from 'react-dnd-html5-backend'
 import { TouchBackend } from 'react-dnd-touch-backend'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import PuzzleBoard from '../../components/PuzzleBoard'
 import { usePuzzle } from '../../hooks/usePuzzle'
 import { audioManager } from '../../utils/audio'
@@ -11,6 +11,7 @@ import './PlayPuzzle.css'
 const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0
 
 function PlayPuzzle() {
+  const [isMusicPlaying, setIsMusicPlaying] = useState(true)
   const {
     difficulty,
     imageUrl,
@@ -50,7 +51,9 @@ function PlayPuzzle() {
   }
 
   const handleMusicToggle = () => {
-    audioManager.toggleBackgroundMusic()
+    const isPlaying = audioManager.toggleBackgroundMusic()
+    setIsMusicPlaying(isPlaying)
+    audioManager.playClick()
   }
 
   if (started && imageUrl) {
@@ -63,7 +66,7 @@ function PlayPuzzle() {
               <button 
                 className="music-toggle-btn"
                 onClick={handleMusicToggle}
-                title={audioManager.isBackgroundMusicPlaying() ? 'ปิดเพลง' : 'เปิดเพลง'}
+                title={isMusicPlaying ? 'ปิดเพลง' : 'เปิดเพลง'}
                 style={{
                   padding: '10px 15px',
                   background: 'rgba(255, 255, 255, 0.9)',
@@ -74,7 +77,7 @@ function PlayPuzzle() {
                   transition: 'all 0.3s ease'
                 }}
               >
-                {audioManager.isBackgroundMusicPlaying() ? '🔊' : '🔇'}
+                {isMusicPlaying ? '🔊' : '🔇'}
               </button>
               <button className="back-btn" onClick={() => setStarted(false)}>
                 ← เริ่มใหม่

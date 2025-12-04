@@ -20,6 +20,7 @@ function PlayShadow() {
   const [difficulty, setDifficulty] = useState<'easy' | 'medium' | 'hard'>('easy')
   const [storedItems, setStoredItems] = useState<ShadowItem[]>([])
   const [gameItems, setGameItems] = useState<ShadowItem[]>([])
+  const [isMusicPlaying, setIsMusicPlaying] = useState(true)
 
   useEffect(() => {
     const items = getShadowItems()
@@ -145,14 +146,25 @@ function PlayShadow() {
     console.log('Completed with score:', score)
   }
 
+  const toggleMusic = () => {
+    const isPlaying = audioManager.toggleBackgroundMusic()
+    setIsMusicPlaying(isPlaying)
+    audioManager.playClick()
+  }
+
   if (started) {
     return (
       <div className="play-shadow-page">
         <div className="shadow-game-header">
           <h1>🌙 ลากเงาให้ตรง</h1>
-          <button className="back-btn" onClick={() => setStarted(false)}>
-            ← เริ่มใหม่
-          </button>
+          <div style={{ display: 'flex', gap: '10px' }}>
+            <button className="music-btn" onClick={toggleMusic} title={isMusicPlaying ? 'ปิดเสียง' : 'เปิดเสียง'}>
+              {isMusicPlaying ? '🔊' : '🔇'}
+            </button>
+            <button className="back-btn" onClick={() => setStarted(false)}>
+              ← เริ่มใหม่
+            </button>
+          </div>
         </div>
         <ShadowMatchingBoard
           items={gameItems}

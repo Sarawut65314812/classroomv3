@@ -16,6 +16,7 @@ function PlayMatching() {
   const [started, setStarted] = useState(false)
   const [difficulty, setDifficulty] = useState<'easy' | 'medium' | 'hard'>('easy')
   const [storedPairs, setStoredPairs] = useState<MatchPair[]>([])
+  const [isMusicPlaying, setIsMusicPlaying] = useState(true)
 
   useEffect(() => {
     const pairs = getMatchingPairs()
@@ -75,14 +76,25 @@ function PlayMatching() {
     console.log('Completed with score:', score)
   }
 
+  const toggleMusic = () => {
+    const isPlaying = audioManager.toggleBackgroundMusic()
+    setIsMusicPlaying(isPlaying)
+    audioManager.playClick()
+  }
+
   if (started) {
     return (
       <div className="play-matching-page">
         <div className="matching-game-header">
           <h1>🎯 เกมโยงเส้นจับคู่</h1>
-          <button className="back-btn" onClick={() => setStarted(false)}>
-            ← เริ่มใหม่
-          </button>
+          <div style={{ display: 'flex', gap: '10px' }}>
+            <button className="music-btn" onClick={toggleMusic} title={isMusicPlaying ? 'ปิดเสียง' : 'เปิดเสียง'}>
+              {isMusicPlaying ? '🔊' : '🔇'}
+            </button>
+            <button className="back-btn" onClick={() => setStarted(false)}>
+              ← เริ่มใหม่
+            </button>
+          </div>
         </div>
         <MatchingBoard
           pairs={storedPairs.length > 0 ? storedPairs : samplePairs[difficulty]}
