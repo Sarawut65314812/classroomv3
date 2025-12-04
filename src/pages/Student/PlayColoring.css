@@ -23,19 +23,20 @@
 }
 
 .back-btn, .change-image-btn {
-  background: white;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   border: none;
   padding: 12px 24px;
   border-radius: 12px;
   font-size: 1.2rem;
   font-weight: 600;
+  color: white;
   box-shadow: 0 4px 12px rgba(0,0,0,0.1);
   transition: all 0.3s ease;
   cursor: pointer;
 }
 
 .change-image-btn {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
   color: white;
 }
 

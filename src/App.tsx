@@ -9,6 +9,7 @@ import Dashboard from './pages/Teacher/Dashboard'
 import ManageMatching from './pages/Teacher/ManageMatching'
 import ManageShadow from './pages/Teacher/ManageShadow'
 import ManagePuzzle from './pages/Teacher/ManagePuzzle'
+import StudentEvaluation from './pages/Teacher/StudentEvaluation'
 import './App.css'
 
 function App() {
@@ -25,6 +26,7 @@ function App() {
         <Route path="/teacher/matching" element={<ManageMatching />} />
         <Route path="/teacher/shadow" element={<ManageShadow />} />
         <Route path="/teacher/puzzle" element={<ManagePuzzle />} />
+        <Route path="/teacher/evaluation" element={<StudentEvaluation />} />
       </Routes>
     </BrowserRouter>
   )

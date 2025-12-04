@@ -449,22 +449,22 @@
 
 .back-btn {
   padding: 10px 20px;
-  background: rgba(255, 255, 255, 0.9);
-  border: 2px solid #667eea;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
   border-radius: 10px;
-  color: #667eea;
+  color: white;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
 }
 
 .back-btn:hover {
-  background: #667eea;
+  background: linear-gradient(135deg, #5568d3 0%, #6a3f8f 100%);
   color: white;
   transform: translateX(-3px);
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
 }
 
 /* Music Toggle Button */

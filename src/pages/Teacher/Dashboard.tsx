@@ -113,6 +113,11 @@ function Dashboard() {
       <div className="management-links">
         <h3>🛠️ การจัดการขั้นสูง</h3>
         <div className="links-grid">
+          <button className="link-card" onClick={() => navigate('/teacher/evaluation')}>
+            <span className="icon">📋</span>
+            <span className="title">ประเมินพฤติกรรมนักเรียน</span>
+            <span className="desc">กรอกตารางประเมิน</span>
+          </button>
           <button className="link-card" onClick={() => navigate('/teacher/matching')}>
             <span className="icon">🔗</span>
             <span className="title">จัดการเกมจับคู่</span>
