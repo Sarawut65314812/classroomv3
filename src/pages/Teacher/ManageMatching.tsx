@@ -227,6 +227,13 @@ function ManageMatching() {
           <div className="pairs-grid">
             {pairs.map(pair => (
               <div key={pair.id} className="pair-card">
+                <button 
+                  className="delete-btn-top" 
+                  onClick={() => handleDelete(pair.id)}
+                  title="ลบคู่นี้"
+                >
+                  🗑️ ลบ
+                </button>
                 <div className="pair-content">
                   <div className="pair-side">
                     <img src={pair.leftImage} alt="Left" />
@@ -241,9 +248,6 @@ function ManageMatching() {
                 <div className="pair-actions">
                   <button onClick={() => handleEdit(pair)} className="edit-btn">
                     ✏️ แก้ไข
-                  </button>
-                  <button onClick={() => handleDelete(pair.id)} className="delete-btn">
-                    🗑️ ลบ
                   </button>
                 </div>
               </div>

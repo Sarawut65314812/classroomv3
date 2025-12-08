@@ -134,6 +134,11 @@ function PlayShadow() {
   }
 
   const handleStart = () => {
+    // ตรวจสอบว่ามีข้อมูลหรือไม่
+    if (storedItems.length === 0) {
+      alert('⚠️ กรุณาให้ครูเพิ่มข้อมูลเกมลากเงาก่อนเล่น\n\nไปที่ "จัดการห้องเรียน" > "จัดการลากเงา" เพื่อเพิ่มรูปภาพและเงา')
+      return
+    }
     setStarted(true)
     audioManager.playClick()
     

@@ -237,11 +237,38 @@
   border-radius: 12px;
   padding: 20px;
   transition: all 0.3s ease;
+  position: relative;
 }
 
 .pair-card:hover {
   border-color: #667eea;
   box-shadow: 0 4px 16px rgba(102, 126, 234, 0.2);
+}
+
+.delete-btn-top {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+  color: white;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(244, 67, 54, 0.3);
+  z-index: 10;
+}
+
+.delete-btn-top:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 12px rgba(244, 67, 54, 0.5);
+}
+
+.delete-btn-top:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .pair-content {
@@ -277,31 +304,30 @@
 .pair-actions {
   display: flex;
   gap: 10px;
-}
-
-.edit-btn, .delete-btn {
-  flex: 1;
-  padding: 10px;
-  border: none;
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
+  margin-top: 15px;
+  justify-content: center;
 }
 
 .edit-btn {
-  background: #2196F3;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
   color: white;
 }
 
-.delete-btn {
-  background: #f44336;
-  color: white;
+.edit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
 }
 
-.edit-btn:hover, .delete-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+.edit-btn:active {
+  transform: translateY(-1px);
 }
 
 @media (max-width: 768px) {

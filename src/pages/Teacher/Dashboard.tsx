@@ -233,7 +233,7 @@ function Dashboard() {
             <div className="upload-section">
               <h3>อัปโหลดรูปใหม่</h3>
               <div className="upload-categories">
-                {(['coloring', 'puzzle', 'matching', 'shadow', 'other'] as const).map(category => (
+                {(['coloring', 'puzzle'] as const).map(category => (
                   <div key={category} className="upload-box">
                     <label className="upload-label">
                       <input
@@ -244,10 +244,7 @@ function Dashboard() {
                       />
                       <div className="upload-placeholder">
                         <span className="upload-icon">📤</span>
-                        <p>{category === 'coloring' ? 'ระบายสี' : 
-                            category === 'puzzle' ? 'จิ๊กซอว์' :
-                            category === 'matching' ? 'จับคู่' :
-                            category === 'shadow' ? 'เงา' : 'อื่นๆ'}</p>
+                        <p>{category === 'coloring' ? 'ระบายสี' : 'จิ๊กซอว์'}</p>
                       </div>
                     </label>
                   </div>

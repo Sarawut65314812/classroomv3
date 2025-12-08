@@ -440,19 +440,22 @@
 
 .draggable-item img {
   width: 100%;
-  height: 80px;
-  object-fit: cover;
-  border-radius: 8px;
-  margin-bottom: 8px;
+  height: 45px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  background: white;
+  padding: 2px;
 }
 
 .item-no-image {
   width: 100%;
-  height: 80px;
+  height: 50px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 2.5rem;
+  font-size: 1.8rem;
   background: #f8f9fa;
   border-radius: 8px;
   margin-bottom: 8px;

@@ -68,6 +68,11 @@ function PlayMatching() {
   }
 
   const handleStart = () => {
+    // ตรวจสอบว่ามีข้อมูลหรือไม่
+    if (storedPairs.length === 0) {
+      alert('⚠️ กรุณาให้ครูเพิ่มข้อมูลเกมโยงเส้นก่อนเล่น\n\nไปที่ "จัดการห้องเรียน" > "จัดการโยงเส้น" เพื่อเพิ่มคู่รูปภาพ')
+      return
+    }
     setStarted(true)
     audioManager.playClick()
   }

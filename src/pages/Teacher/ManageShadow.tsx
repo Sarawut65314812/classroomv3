@@ -11,6 +11,7 @@ function ManageShadow() {
   const [items, setItems] = useState<any[]>([])
   const [images, setImages] = useState<any[]>([])
   const [showForm, setShowForm] = useState(false)
+  const [editingId, setEditingId] = useState<string | null>(null)
   const [formData, setFormData] = useState({
     realImage: '',
     shadowImage: ''
@@ -76,18 +77,41 @@ function ManageShadow() {
       return
     }
 
-    // สร้างตำแหน่งที่ไม่ทับกัน
-    const position = generateNonOverlappingPositions(items)
+    if (editingId) {
+      // แก้ไขรายการเดิม
+      const updatedItems = items.map(item => 
+        item.id === editingId 
+          ? { ...item, realImage: formData.realImage, shadowImage: formData.shadowImage }
+          : item
+      )
+      localStorage.setItem('classroom_shadow_items', JSON.stringify(updatedItems))
+    } else {
+      // เพิ่มรายการใหม่
+      const position = generateNonOverlappingPositions(items)
+      addShadowItem({
+        ...formData,
+        ...position,
+        placed: false
+      })
+    }
 
-    addShadowItem({
-      ...formData,
-      ...position,
-      placed: false
-    })
-
-    setFormData({ realImage: '', shadowImage: '' })
-    setShowForm(false)
+    resetForm()
     loadData()
+  }
+
+  const handleEdit = (item: any) => {
+    setEditingId(item.id)
+    setFormData({
+      realImage: item.realImage,
+      shadowImage: item.shadowImage
+    })
+    setShowForm(true)
+  }
+
+  const resetForm = () => {
+    setFormData({ realImage: '', shadowImage: '' })
+    setEditingId(null)
+    setShowForm(false)
   }
 
   const handleDelete = (id: string) => {
@@ -129,7 +153,7 @@ function ManageShadow() {
 
       {showForm && (
         <div className="shadow-form">
-          <h2>➕ เพิ่มรายการใหม่</h2>
+          <h2>{editingId ? '✏️ แก้ไขรายการ' : '➕ เพิ่มรายการใหม่'}</h2>
           
           <div className="form-row">
             <div className="form-column">
@@ -203,9 +227,9 @@ function ManageShadow() {
 
           <div className="form-actions">
             <button className="submit-btn" onClick={handleSubmit}>
-              ✅ เพิ่มรายการ
+              ✅ {editingId ? 'บันทึก' : 'เพิ่มรายการ'}
             </button>
-            <button className="cancel-btn" onClick={() => setShowForm(false)}>
+            <button className="cancel-btn" onClick={resetForm}>
               ❌ ยกเลิก
             </button>
           </div>
@@ -224,6 +248,13 @@ function ManageShadow() {
           <div className="items-grid">
             {items.map(item => (
               <div key={item.id} className="item-card">
+                <button 
+                  className="delete-btn-top" 
+                  onClick={() => handleDelete(item.id)}
+                  title="ลบรายการนี้"
+                >
+                  🗑️ ลบ
+                </button>
                 <div className="item-content">
                   <div className="item-side">
                     <p>รูปจริง</p>
@@ -235,9 +266,11 @@ function ManageShadow() {
                     <img src={item.shadowImage} alt="Shadow" />
                   </div>
                 </div>
-                <button onClick={() => handleDelete(item.id)} className="delete-btn">
-                  🗑️ ลบ
-                </button>
+                <div className="item-actions">
+                  <button onClick={() => handleEdit(item)} className="edit-btn">
+                    ✏️ แก้ไข
+                  </button>
+                </div>
               </div>
             ))}
           </div>
