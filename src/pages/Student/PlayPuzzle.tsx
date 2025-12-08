@@ -1,14 +1,35 @@
 import { DndProvider } from 'react-dnd'
 import { HTML5Backend } from 'react-dnd-html5-backend'
 import { TouchBackend } from 'react-dnd-touch-backend'
+import { MouseTransition, TouchTransition } from 'react-dnd-multi-backend'
+import { MultiBackend } from 'react-dnd-multi-backend'
 import { useEffect, useState } from 'react'
 import PuzzleBoard from '../../components/PuzzleBoard'
 import { usePuzzle } from '../../hooks/usePuzzle'
 import { audioManager } from '../../utils/audio'
 import './PlayPuzzle.css'
 
-// Detect touch device
-const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0
+// Multi-backend configuration สำหรับรองรับทั้งเมาส์และทัช
+const HTML5toTouch = {
+  backends: [
+    {
+      id: 'html5',
+      backend: HTML5Backend,
+      transition: MouseTransition,
+    },
+    {
+      id: 'touch',
+      backend: TouchBackend,
+      options: { 
+        enableMouseEvents: true,
+        delayTouchStart: 200,
+        ignoreContextMenu: true
+      },
+      preview: true,
+      transition: TouchTransition,
+    },
+  ],
+}
 
 function PlayPuzzle() {
   const [isMusicPlaying, setIsMusicPlaying] = useState(true)
@@ -58,7 +79,7 @@ function PlayPuzzle() {
 
   if (started && imageUrl) {
     return (
-      <DndProvider backend={isTouchDevice ? TouchBackend : HTML5Backend}>
+      <DndProvider backend={MultiBackend} options={HTML5toTouch}>
         <div className="puzzle-page">
           <div className="puzzle-header">
             <h1>🧩 จิ๊กซอว์</h1>

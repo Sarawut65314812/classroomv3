@@ -31,7 +31,7 @@ function MatchingBoard({ pairs, onComplete }: MatchingBoardProps) {
   const [currentLine, setCurrentLine] = useState<number[] | null>(null)
   const [matchedPairs, setMatchedPairs] = useState<Set<number>>(new Set())
   const [isDrawing, setIsDrawing] = useState(false)
-  const [startPoint, setStartPoint] = useState<{ id: number; x: number; y: number } | null>(null)
+  const [startPoint, setStartPoint] = useState<{ id: number; x: number; y: number; side: 'left' | 'right' } | null>(null)
   const [showSuccess, setShowSuccess] = useState(false)
   const stageRef = useRef<any>(null)
 
@@ -86,6 +86,20 @@ function MatchingBoard({ pairs, onComplete }: MatchingBoardProps) {
     setIsDrawing(false)
   }
 
+  const handleLineClick = (lineId: number) => {
+    const line = lines.find(l => l.id === lineId)
+    if (!line || !line.isCorrect) return
+    
+    // Remove line and unpair the items
+    setLines(lines.filter(l => l.id !== lineId))
+    setMatchedPairs(prev => {
+      const newSet = new Set(prev)
+      newSet.delete(line.fromId)
+      return newSet
+    })
+    audioManager.playClick()
+  }
+
   const getItemPosition = (index: number, isLeft: boolean) => {
     const spacing = (STAGE_HEIGHT - 100) / Math.max(pairs.length, 1)
     const y = 50 + index * spacing
@@ -100,15 +114,29 @@ function MatchingBoard({ pairs, onComplete }: MatchingBoardProps) {
     // Check if click is on a left item
     pairs.forEach((pair, index) => {
       const leftPos = getItemPosition(index, true)
-      const distance = Math.sqrt(
+      const distanceLeft = Math.sqrt(
         Math.pow(pos.x - (leftPos.x + ITEM_SIZE / 2), 2) + 
         Math.pow(pos.y - (leftPos.y + ITEM_SIZE / 2), 2)
       )
       
-      if (distance < ITEM_SIZE / 2 && !matchedPairs.has(pair.id)) {
+      if (distanceLeft < ITEM_SIZE / 2 && !matchedPairs.has(pair.id)) {
         setIsDrawing(true)
-        setStartPoint({ id: pair.id, x: leftPos.x + ITEM_SIZE / 2, y: leftPos.y + ITEM_SIZE / 2 })
+        setStartPoint({ id: pair.id, x: leftPos.x + ITEM_SIZE / 2, y: leftPos.y + ITEM_SIZE / 2, side: 'left' })
         setCurrentLine([leftPos.x + ITEM_SIZE / 2, leftPos.y + ITEM_SIZE / 2])
+        audioManager.playClick()
+      }
+
+      // Check if click is on a right item
+      const rightPos = getItemPosition(index, false)
+      const distanceRight = Math.sqrt(
+        Math.pow(pos.x - (rightPos.x + ITEM_SIZE / 2), 2) + 
+        Math.pow(pos.y - (rightPos.y + ITEM_SIZE / 2), 2)
+      )
+      
+      if (distanceRight < ITEM_SIZE / 2 && !matchedPairs.has(pair.id)) {
+        setIsDrawing(true)
+        setStartPoint({ id: pair.id, x: rightPos.x + ITEM_SIZE / 2, y: rightPos.y + ITEM_SIZE / 2, side: 'right' })
+        setCurrentLine([rightPos.x + ITEM_SIZE / 2, rightPos.y + ITEM_SIZE / 2])
         audioManager.playClick()
       }
     })
@@ -129,49 +157,98 @@ function MatchingBoard({ pairs, onComplete }: MatchingBoardProps) {
     const stage = e.target.getStage()
     const pos = stage.getPointerPosition()
 
-    // Check if endpoint is on a right item
+    // Check if endpoint is on an item (opposite side of start)
     let matched = false
     pairs.forEach((pair, index) => {
-      const rightPos = getItemPosition(index, false)
-      const distance = Math.sqrt(
-        Math.pow(pos.x - (rightPos.x + ITEM_SIZE / 2), 2) + 
-        Math.pow(pos.y - (rightPos.y + ITEM_SIZE / 2), 2)
-      )
-      
-      if (distance < ITEM_SIZE / 2 && !matchedPairs.has(pair.id)) {
-        const isCorrect = pair.id === startPoint.id
+      // If started from left, check right side
+      if (startPoint.side === 'left') {
+        const rightPos = getItemPosition(index, false)
+        const distance = Math.sqrt(
+          Math.pow(pos.x - (rightPos.x + ITEM_SIZE / 2), 2) + 
+          Math.pow(pos.y - (rightPos.y + ITEM_SIZE / 2), 2)
+        )
         
-        if (isCorrect) {
-          // Correct match
-          const newLine: DrawnLine = {
-            id: Date.now(),
-            points: currentLine,
-            fromId: startPoint.id,
-            toId: pair.id,
-            isCorrect: true,
-            color: '#22c55e'
+        if (distance < ITEM_SIZE / 2 && !matchedPairs.has(pair.id)) {
+          const isCorrect = pair.id === startPoint.id
+          
+          if (isCorrect) {
+            // Correct match
+            const newLine: DrawnLine = {
+              id: Date.now(),
+              points: currentLine,
+              fromId: startPoint.id,
+              toId: pair.id,
+              isCorrect: true,
+              color: '#22c55e'
+            }
+            setLines([...lines, newLine])
+            setMatchedPairs(new Set([...matchedPairs, pair.id]))
+            audioManager.playCorrect()
+            matched = true
+          } else {
+            // Wrong match
+            audioManager.playFail()
+            // Show red line briefly then remove
+            const errorLine: DrawnLine = {
+              id: Date.now(),
+              points: currentLine,
+              fromId: startPoint.id,
+              toId: pair.id,
+              isCorrect: false,
+              color: '#ef4444'
+            }
+            setLines([...lines, errorLine])
+            setTimeout(() => {
+              setLines(prev => prev.filter(l => l.id !== errorLine.id))
+            }, 500)
+            matched = true
           }
-          setLines([...lines, newLine])
-          setMatchedPairs(new Set([...matchedPairs, pair.id]))
-          audioManager.playCorrect()
-          matched = true
-        } else {
-          // Wrong match
-          audioManager.playFail()
-          // Show red line briefly then remove
-          const errorLine: DrawnLine = {
-            id: Date.now(),
-            points: currentLine,
-            fromId: startPoint.id,
-            toId: pair.id,
-            isCorrect: false,
-            color: '#ef4444'
+        }
+      }
+      
+      // If started from right, check left side
+      if (startPoint.side === 'right') {
+        const leftPos = getItemPosition(index, true)
+        const distance = Math.sqrt(
+          Math.pow(pos.x - (leftPos.x + ITEM_SIZE / 2), 2) + 
+          Math.pow(pos.y - (leftPos.y + ITEM_SIZE / 2), 2)
+        )
+        
+        if (distance < ITEM_SIZE / 2 && !matchedPairs.has(pair.id)) {
+          const isCorrect = pair.id === startPoint.id
+          
+          if (isCorrect) {
+            // Correct match
+            const newLine: DrawnLine = {
+              id: Date.now(),
+              points: currentLine,
+              fromId: startPoint.id,
+              toId: pair.id,
+              isCorrect: true,
+              color: '#22c55e'
+            }
+            setLines([...lines, newLine])
+            setMatchedPairs(new Set([...matchedPairs, pair.id]))
+            audioManager.playCorrect()
+            matched = true
+          } else {
+            // Wrong match
+            audioManager.playFail()
+            // Show red line briefly then remove
+            const errorLine: DrawnLine = {
+              id: Date.now(),
+              points: currentLine,
+              fromId: startPoint.id,
+              toId: pair.id,
+              isCorrect: false,
+              color: '#ef4444'
+            }
+            setLines([...lines, errorLine])
+            setTimeout(() => {
+              setLines(prev => prev.filter(l => l.id !== errorLine.id))
+            }, 500)
+            matched = true
           }
-          setLines([...lines, errorLine])
-          setTimeout(() => {
-            setLines(prev => prev.filter(l => l.id !== errorLine.id))
-          }, 500)
-          matched = true
         }
       }
     })
@@ -209,15 +286,19 @@ function MatchingBoard({ pairs, onComplete }: MatchingBoardProps) {
           <Layer>
             {/* Draw completed lines */}
             {lines.map(line => (
-              <Line
-                key={line.id}
-                points={line.points}
-                stroke={line.color}
-                strokeWidth={4}
-                tension={0.5}
-                lineCap="round"
-                lineJoin="round"
-              />
+              <Fragment key={line.id}>
+                <Line
+                  points={line.points}
+                  stroke={line.color}
+                  strokeWidth={4}
+                  tension={0.5}
+                  lineCap="round"
+                  lineJoin="round"
+                  onClick={() => handleLineClick(line.id)}
+                  onTap={() => handleLineClick(line.id)}
+                  hitStrokeWidth={20}
+                />
+              </Fragment>
             ))}
 
             {/* Draw current line being drawn */}

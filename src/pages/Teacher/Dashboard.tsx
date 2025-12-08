@@ -133,6 +133,11 @@ function Dashboard() {
             <span className="title">จัดการเกมจิ๊กซอว์</span>
             <span className="desc">สร้างชุดจิ๊กซอว์</span>
           </button>
+          <button className="link-card" onClick={() => navigate('/teacher/category')}>
+            <span className="icon">🗂️</span>
+            <span className="title">จัดการเกมจัดหมวดหมู่</span>
+            <span className="desc">เพิ่มหมวดหมู่และรายการ</span>
+          </button>
         </div>
       </div>
 

@@ -6,7 +6,14 @@ function HomePage() {
   const [games, setGames] = useState<GameConfig[]>([])
 
   useEffect(() => {
-    setGames(getGames().filter(g => g.enabled).sort((a, b) => a.order - b.order))
+    // ตรวจสอบว่ามีเกมครบ 6 เกมหรือยัง ถ้าไม่ครบให้รีเซ็ต
+    const allGames = getGames()
+    if (allGames.length < 6) {
+      localStorage.removeItem('classroom_games')
+      window.location.reload()
+      return
+    }
+    setGames(allGames.filter(g => g.enabled).sort((a, b) => a.order - b.order))
   }, [])
 
   return (

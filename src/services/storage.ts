@@ -45,6 +45,22 @@ export interface PuzzleConfig {
   createdAt: string
 }
 
+export interface Category {
+  id: string
+  name: string
+  color: string
+  backgroundImage?: string
+  order: number
+}
+
+export interface CategoryItem {
+  id: string
+  name: string
+  imageUrl: string
+  categoryId: string
+  order: number
+}
+
 export interface StudentProgress {
   studentName: string
   gameName: string
@@ -59,6 +75,8 @@ const KEYS = {
   MATCHING_PAIRS: 'classroom_matching_pairs',
   SHADOW_ITEMS: 'classroom_shadow_items',
   PUZZLE_CONFIGS: 'classroom_puzzle_configs',
+  CATEGORIES: 'classroom_categories',
+  CATEGORY_ITEMS: 'classroom_category_items',
   STUDENT_PROGRESS: 'classroom_student_progress'
 }
 
@@ -112,6 +130,15 @@ export const getGames = (): GameConfig[] => {
         path: '/shadow',
         enabled: true,
         order: 5
+      },
+      {
+        id: 'category',
+        name: 'จัดหมวดหมู่',
+        icon: '🗂️',
+        description: 'ลากรายการไปจัดเข้าหมวดหมู่ที่ถูกต้อง',
+        path: '/category',
+        enabled: true,
+        order: 6
       }
     ]
     saveGames(defaultGames)
@@ -296,4 +323,60 @@ export const exportProgressCSV = () => {
   link.href = URL.createObjectURL(blob)
   link.download = `student-progress-${Date.now()}.csv`
   link.click()
+}
+
+// === Category Management ===
+export const getCategories = (): Category[] => {
+  const data = localStorage.getItem(KEYS.CATEGORIES)
+  return data ? JSON.parse(data) : []
+}
+
+export const saveCategories = (categories: Category[]) => {
+  localStorage.setItem(KEYS.CATEGORIES, JSON.stringify(categories))
+}
+
+export const addCategory = (category: Omit<Category, 'id'>): Category => {
+  const categories = getCategories()
+  const newCategory: Category = {
+    ...category,
+    id: Date.now().toString()
+  }
+  categories.push(newCategory)
+  saveCategories(categories)
+  return newCategory
+}
+
+export const deleteCategory = (categoryId: string) => {
+  const categories = getCategories().filter(c => c.id !== categoryId)
+  saveCategories(categories)
+}
+
+// === Category Items Management ===
+export const getCategoryItems = (): CategoryItem[] => {
+  const data = localStorage.getItem(KEYS.CATEGORY_ITEMS)
+  return data ? JSON.parse(data) : []
+}
+
+export const saveCategoryItems = (items: CategoryItem[]) => {
+  localStorage.setItem(KEYS.CATEGORY_ITEMS, JSON.stringify(items))
+}
+
+export const addCategoryItem = (item: Omit<CategoryItem, 'id'>): CategoryItem => {
+  const items = getCategoryItems()
+  const newItem: CategoryItem = {
+    ...item,
+    id: Date.now().toString()
+  }
+  items.push(newItem)
+  saveCategoryItems(items)
+  return newItem
+}
+
+export const deleteCategoryItem = (itemId: string) => {
+  const items = getCategoryItems().filter(i => i.id !== itemId)
+  saveCategoryItems(items)
+}
+
+export const getItemsByCategory = (categoryId: string) => {
+  return getCategoryItems().filter(i => i.categoryId === categoryId)
 }
