@@ -6,6 +6,7 @@ import PlayMatching from './pages/Student/PlayMatching'
 import PlayBeads from './pages/Student/PlayBeads'
 import PlayShadow from './pages/Student/PlayShadow'
 import PlayCategory from './pages/Student/PlayCategory'
+import PlaySound from './pages/Student/PlaySound'
 import Dashboard from './pages/Teacher/Dashboard'
 import ManageMatching from './pages/Teacher/ManageMatching'
 import ManageShadow from './pages/Teacher/ManageShadow'
@@ -25,6 +26,7 @@ function App() {
         <Route path="/beads" element={<PlayBeads />} />
         <Route path="/shadow" element={<PlayShadow />} />
         <Route path="/category" element={<PlayCategory />} />
+        <Route path="/sound" element={<PlaySound />} />
         <Route path="/teacher" element={<Dashboard />} />
         <Route path="/teacher/matching" element={<ManageMatching />} />
         <Route path="/teacher/shadow" element={<ManageShadow />} />

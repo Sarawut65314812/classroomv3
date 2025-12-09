@@ -274,13 +274,12 @@ function PlayCategory() {
         {/* Completion Modal */}
         {completed && (
           <div className="completion-overlay">
-            <div className="completion-message">
+            <div className="completion-modal">
               <div className="completion-icon">🎉</div>
-              <h2>ยอดเยี่ยม!</h2>
-              <p>คุณจัดหมวดหมู่ถูกทุกรายการ!</p>
-              <div className="final-score">
-                <span>คะแนนรวม:</span>
-                <span className="score-big">{score}</span>
+              <h2>ยินดีด้วย!</h2>
+              <div className="completion-score">
+                <span className="score-value">{score}</span>
+                <span className="score-unit">คะแนน</span>
               </div>
               <button className="play-again-btn" onClick={handleStart}>
                 เล่นอีกครั้ง

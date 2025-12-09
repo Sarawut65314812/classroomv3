@@ -69,6 +69,13 @@ export interface StudentProgress {
   duration: number // วินาที
 }
 
+export interface SoundPair {
+  id: number
+  image: string
+  sound: string
+  name: string
+}
+
 const KEYS = {
   GAMES: 'classroom_games',
   IMAGES: 'classroom_images',
@@ -77,7 +84,8 @@ const KEYS = {
   PUZZLE_CONFIGS: 'classroom_puzzle_configs',
   CATEGORIES: 'classroom_categories',
   CATEGORY_ITEMS: 'classroom_category_items',
-  STUDENT_PROGRESS: 'classroom_student_progress'
+  STUDENT_PROGRESS: 'classroom_student_progress',
+  SOUND_PAIRS: 'classroom_sound_pairs'
 }
 
 // === Game Management ===
@@ -139,6 +147,15 @@ export const getGames = (): GameConfig[] => {
         path: '/category',
         enabled: true,
         order: 6
+      },
+      {
+        id: 'sound',
+        name: 'จับคู่เสียง',
+        icon: '🔊',
+        description: 'ฟังเสียงแล้วเลือกรูปภาพที่ถูกต้อง',
+        path: '/sound',
+        enabled: true,
+        order: 7
       }
     ]
     saveGames(defaultGames)
@@ -375,6 +392,32 @@ export const addCategoryItem = (item: Omit<CategoryItem, 'id'>): CategoryItem =>
 export const deleteCategoryItem = (itemId: string) => {
   const items = getCategoryItems().filter(i => i.id !== itemId)
   saveCategoryItems(items)
+}
+
+// === Sound Pairs Management ===
+export const getSoundPairs = (): SoundPair[] => {
+  const data = localStorage.getItem(KEYS.SOUND_PAIRS)
+  return data ? JSON.parse(data) : []
+}
+
+export const saveSoundPairs = (pairs: SoundPair[]) => {
+  localStorage.setItem(KEYS.SOUND_PAIRS, JSON.stringify(pairs))
+}
+
+export const addSoundPair = (pair: Omit<SoundPair, 'id'>): SoundPair => {
+  const pairs = getSoundPairs()
+  const newPair: SoundPair = {
+    ...pair,
+    id: pairs.length > 0 ? Math.max(...pairs.map(p => p.id)) + 1 : 1
+  }
+  pairs.push(newPair)
+  saveSoundPairs(pairs)
+  return newPair
+}
+
+export const deleteSoundPair = (pairId: number) => {
+  const pairs = getSoundPairs().filter(p => p.id !== pairId)
+  saveSoundPairs(pairs)
 }
 
 export const getItemsByCategory = (categoryId: string) => {

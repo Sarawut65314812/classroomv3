@@ -533,7 +533,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0,0,0,0.7);
+  background: rgba(0,0,0,0.8);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -541,66 +541,100 @@
   animation: fadeIn 0.3s ease;
 }
 
-.completion-message {
+.completion-modal {
   background: white;
   border-radius: 24px;
-  padding: 50px;
+  padding: 50px 60px;
   text-align: center;
   box-shadow: 0 20px 60px rgba(0,0,0,0.3);
   animation: bounceIn 0.5s ease;
   max-width: 500px;
+  width: 90%;
 }
 
 .completion-icon {
-  font-size: 5rem;
+  font-size: 6rem;
   margin-bottom: 20px;
   animation: rotate 0.5s ease;
 }
 
-.completion-message h2 {
+.completion-modal h2 {
   font-size: 2.5rem;
   color: #333;
   margin: 0 0 15px 0;
+  font-weight: 700;
 }
 
-.completion-message p {
-  font-size: 1.3rem;
+.completion-text {
+  font-size: 1.2rem;
   color: #666;
   margin: 0 0 30px 0;
 }
 
-.final-score {
+.completion-score {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 15px;
   margin-bottom: 30px;
-  font-size: 1.5rem;
-  color: #333;
+  padding: 20px;
+  background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+  border-radius: 16px;
 }
 
-.score-big {
-  font-size: 3rem;
+.score-label {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.score-value {
+  font-size: 4rem;
   font-weight: 700;
   color: #667eea;
+  line-height: 1;
+  margin: 5px 0;
+}
+
+.score-unit {
+  font-size: 1rem;
+  color: #999;
+}
+
+.completion-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.play-again-btn,
+.back-home-btn {
+  border: none;
+  padding: 15px 30px;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 
 .play-again-btn {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border: none;
-  padding: 15px 40px;
-  border-radius: 12px;
-  font-size: 1.3rem;
-  font-weight: 600;
   color: white;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  flex: 1;
 }
 
-.play-again-btn:hover {
+.back-home-btn {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  color: white;
+  flex: 1;
+}
+
+.play-again-btn:hover,
+.back-home-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
 }
 
 @keyframes fadeIn {

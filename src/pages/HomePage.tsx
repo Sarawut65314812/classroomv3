@@ -6,9 +6,9 @@ function HomePage() {
   const [games, setGames] = useState<GameConfig[]>([])
 
   useEffect(() => {
-    // ตรวจสอบว่ามีเกมครบ 6 เกมหรือยัง ถ้าไม่ครบให้รีเซ็ต
+    // ตรวจสอบว่ามีเกมครบ 7 เกมหรือยัง ถ้าไม่ครบให้รีเซ็ต
     const allGames = getGames()
-    if (allGames.length < 6) {
+    if (allGames.length < 7) {
       localStorage.removeItem('classroom_games')
       window.location.reload()
       return

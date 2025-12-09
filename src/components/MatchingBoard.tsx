@@ -33,6 +33,8 @@ function MatchingBoard({ pairs, onComplete }: MatchingBoardProps) {
   const [isDrawing, setIsDrawing] = useState(false)
   const [startPoint, setStartPoint] = useState<{ id: number; x: number; y: number; side: 'left' | 'right' } | null>(null)
   const [showSuccess, setShowSuccess] = useState(false)
+  const [shuffledLeftIndices, setShuffledLeftIndices] = useState<number[]>([])
+  const [shuffledRightIndices, setShuffledRightIndices] = useState<number[]>([])
   const stageRef = useRef<any>(null)
 
   const STAGE_WIDTH = 1000
@@ -40,6 +42,15 @@ function MatchingBoard({ pairs, onComplete }: MatchingBoardProps) {
   const ITEM_SIZE = 100
   const LEFT_X = 100
   const RIGHT_X = 800
+
+  // Shuffle positions on mount
+  useEffect(() => {
+    const indices = pairs.map((_, i) => i)
+    const shuffledLeft = [...indices].sort(() => Math.random() - 0.5)
+    const shuffledRight = [...indices].sort(() => Math.random() - 0.5)
+    setShuffledLeftIndices(shuffledLeft)
+    setShuffledRightIndices(shuffledRight)
+  }, [pairs])
 
   useEffect(() => {
     // Load all images
@@ -84,6 +95,13 @@ function MatchingBoard({ pairs, onComplete }: MatchingBoardProps) {
     setCurrentLine(null)
     setStartPoint(null)
     setIsDrawing(false)
+    
+    // Re-shuffle positions
+    const indices = pairs.map((_, i) => i)
+    const shuffledLeft = [...indices].sort(() => Math.random() - 0.5)
+    const shuffledRight = [...indices].sort(() => Math.random() - 0.5)
+    setShuffledLeftIndices(shuffledLeft)
+    setShuffledRightIndices(shuffledRight)
   }
 
   const handleLineClick = (lineId: number) => {
@@ -101,8 +119,13 @@ function MatchingBoard({ pairs, onComplete }: MatchingBoardProps) {
   }
 
   const getItemPosition = (index: number, isLeft: boolean) => {
+    // Get shuffled visual index
+    const visualIndex = isLeft 
+      ? shuffledLeftIndices.indexOf(index)
+      : shuffledRightIndices.indexOf(index)
+    
     const spacing = (STAGE_HEIGHT - 100) / Math.max(pairs.length, 1)
-    const y = 50 + index * spacing
+    const y = 50 + visualIndex * spacing
     const x = isLeft ? LEFT_X : RIGHT_X
     return { x, y }
   }
