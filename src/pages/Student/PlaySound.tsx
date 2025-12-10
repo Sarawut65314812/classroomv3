@@ -59,12 +59,14 @@ function PlaySound() {
     setCompleted(false)
     setCurrentSound(null)
     setSelectedImage(null)
-    playNextSound()
+    setTimeout(() => {
+      playNextSound([])
+    }, 300)
     audioManager.playClick()
   }
 
-  const playNextSound = () => {
-    const unmatched = pairs.filter(p => !matchedPairs.includes(p.id))
+  const playNextSound = (currentMatched: number[] = matchedPairs) => {
+    const unmatched = pairs.filter(p => !currentMatched.includes(p.id))
     if (unmatched.length === 0) {
       setCompleted(true)
       audioManager.playEndgame()
@@ -75,19 +77,26 @@ function PlaySound() {
     setCurrentSound(randomPair)
     setSelectedImage(null)
     
-    // Play sound
+    // Play sound file
     setTimeout(() => {
-      speakText(`เสียง ${randomPair.name}`)
+      playSound(randomPair.sound)
     }, 500)
   }
 
-  const speakText = (text: string) => {
-    if ('speechSynthesis' in window) {
-      const utterance = new SpeechSynthesisUtterance(text)
-      utterance.lang = 'th-TH'
-      utterance.rate = 0.8
-      window.speechSynthesis.speak(utterance)
+  const playSound = (soundFile: string) => {
+    try {
+      const audio = new Audio(`/sounds/${soundFile}.mp3`)
+      audio.volume = 0.7
+      audio.play().catch(err => {
+        console.error('Error playing sound:', err)
+      })
+    } catch (err) {
+      console.error('Error loading sound:', err)
     }
+  }
+
+  const speakText = (text: string) => {
+    // Removed - no speech synthesis needed
   }
 
   const handleImageSelect = (pairId: number) => {
@@ -98,34 +107,35 @@ function PlaySound() {
     if (currentSound && currentSound.id === pairId) {
       // Correct match
       audioManager.playCorrect()
-      speakText('ถูกต้อง! เก่งมาก!')
       setScore(prev => prev + 10)
-      setMatchedPairs(prev => [...prev, pairId])
+      const newMatched = [...matchedPairs, pairId]
+      setMatchedPairs(newMatched)
       
       setTimeout(() => {
-        if (matchedPairs.length + 1 === pairs.length) {
+        if (newMatched.length === pairs.length) {
           setCompleted(true)
           audioManager.playEndgame()
         } else {
-          playNextSound()
+          playNextSound(newMatched)
         }
-      }, 1500)
+      }, 800)
     } else {
       // Wrong match
       audioManager.playFail()
-      speakText('ลองใหม่นะ')
       setScore(prev => Math.max(0, prev - 2))
       
       setTimeout(() => {
         setSelectedImage(null)
-      }, 1000)
+      }, 800)
     }
   }
 
   const replaySound = () => {
     if (currentSound) {
       audioManager.playClick()
-      speakText(`เสียง ${currentSound.name}`)
+      setTimeout(() => {
+        playSound(currentSound.sound)
+      }, 300)
     }
   }
 
@@ -212,9 +222,8 @@ function PlaySound() {
             <div className="sound-icon">🔊</div>
             {currentSound && (
               <div className="sound-info">
-                <p>ฟังเสียงแล้วเลือกรูปที่ถูกต้อง</p>
                 <button className="replay-btn" onClick={replaySound}>
-                  🔄 ฟังอีกครั้ง
+                  🔄 ฟังเสียง
                 </button>
               </div>
             )}
