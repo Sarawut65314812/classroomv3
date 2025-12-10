@@ -16,10 +16,22 @@ interface ToolboxProps {
 }
 
 const COLORS = [
-  '#FF6B6B', '#4ECDC4', '#45B7D1', '#FFA07A', '#98D8C8',
-  '#F7DC6F', '#BB8FCE', '#85C1E2', '#F8B88B', '#A569BD',
-  '#52BE80', '#F39C12', '#E74C3C', '#3498DB', '#9B59B6',
-  '#1ABC9C', '#E67E22', '#34495E', '#FFFFFF', '#000000'
+  // แถวที่ 1: สีชมพู
+  '#FF2E63', '#FF6B9D', '#FF69B4', '#FFB6D9', '#FFC0CB',
+  // แถวที่ 2: สีเหลือง-ส้ม
+  '#FFC75F', '#FFD700', '#FFA500', '#FF8C00', '#FF6347',
+  // แถวที่ 3: สีแดง-บานเงา
+  '#E74C3C', '#DC143C', '#C71585', '#8B0000', '#FF1493',
+  // แถวที่ 4: สีม่วง
+  '#9C27B0', '#673AB7', '#7B68EE', '#8A2BE2', '#DA70D6',
+  // แถวที่ 5: สีฟ้า
+  '#3F51B5', '#00BCD4', '#00D2FC', '#00B4D8', '#1E90FF',
+  // แถวที่ 6: สีเขียว
+  '#4ECDC4', '#52BE80', '#2ECC71', '#32CD32', '#00FF00',
+  // แถวที่ 7: สีน้ำตาล-เทา
+  '#F7DC6F', '#FFB347', '#D2B48C', '#A9A9A9', '#808080',
+  // แถวที่ 8: สีดำ-ขาว
+  '#000000', '#FFFFFF', '#696969', '#C0C0C0', '#CCCCCC'
 ]
 
 function Toolbox({
@@ -57,6 +69,19 @@ function Toolbox({
               aria-label={`เลือกสี ${color}`}
             />
           ))}
+        </div>
+        <div className="color-picker-container">
+          <input
+            type="color"
+            value={currentColor}
+            onChange={(e) => {
+              onColorChange(e.target.value)
+              audioManager.playClick()
+            }}
+            className="color-picker"
+            aria-label="เลือกสีเองด้วย color picker"
+          />
+          <span className="color-code">{currentColor.toUpperCase()}</span>
         </div>
       </div>
 

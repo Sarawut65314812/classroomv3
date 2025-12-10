@@ -1,6 +1,6 @@
 .dashboard {
   min-height: 100vh;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  background: linear-gradient(135deg, #FFD6E8 0%, #FFE5B4 100%);
   padding: 20px;
 }
 
@@ -43,7 +43,7 @@
 }
 
 .link-card {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #FF6B9D 0%, #FFC75F 100%);
   border: none;
   border-radius: 12px;
   padding: 20px;
@@ -59,7 +59,7 @@
 
 .link-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 8px 20px rgba(255, 107, 157, 0.4);
 }
 
 .link-card .icon {
@@ -105,9 +105,9 @@
 }
 
 .tab-btn.active {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #FF6B9D 0%, #FFC75F 100%);
   color: white;
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 4px 12px rgba(255, 107, 157, 0.4);
 }
 
 .dashboard-content {
@@ -460,7 +460,7 @@
   display: inline-block;
   padding: 6px 12px;
   border-radius: 20px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #FF6B9D 0%, #FFC75F 100%);
   color: white;
   font-weight: 600;
 }
@@ -470,17 +470,18 @@
   padding: 12px 24px;
   border: none;
   border-radius: 10px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);\n  color: white;
+  background: linear-gradient(135deg, #FF6B9D 0%, #FFC75F 100%);
+  color: white;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 4px 12px rgba(255, 107, 157, 0.3);
 }
 
 .back-btn:hover {
-  background: linear-gradient(135deg, #5568d3 0%, #6a3f8f 100%);
+  background: linear-gradient(135deg, #FF5585 0%, #FFB347 100%);
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 6px 16px rgba(255, 107, 157, 0.4);
 }
 
 @media (max-width: 768px) {
@@ -519,7 +520,7 @@
 }
 
 .create-btn, .export-btn, .upload-btn {
-  background: #667eea;
+  background: #FF6B9D;
   color: white;
   border: none;
   padding: 12px 24px;
@@ -661,7 +662,7 @@
 }
 
 .students-table thead {
-  background: #667eea;
+  background: #FF6B9D;
   color: white;
 }
 
@@ -682,7 +683,7 @@
 
 .score-badge {
   display: inline-block;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #FF6B9D 0%, #FFC75F 100%);
   color: white;
   padding: 6px 16px;
   border-radius: 20px;

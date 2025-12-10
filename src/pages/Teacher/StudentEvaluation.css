@@ -36,7 +36,7 @@
 }
 
 .back-btn {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #FF6B9D 0%, #FFC75F 100%);
   border: none;
   padding: 10px 20px;
   border-radius: 10px;
@@ -45,18 +45,18 @@
   color: white;
   cursor: pointer;
   transition: all 0.3s;
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 4px 12px rgba(255, 107, 157, 0.3);
 }
 
 .back-btn:hover {
-  background: linear-gradient(135deg, #5568d3 0%, #6a3f8f 100%);
+  background: linear-gradient(135deg, #FF5585 0%, #FFB347 100%);
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 6px 16px rgba(255, 107, 157, 0.4);
 }
 
 .subject-select {
   padding: 10px 20px;
-  border: 2px solid #667eea;
+  border: 2px solid #FF6B9D;
   border-radius: 10px;
   font-size: 1rem;
   font-weight: 600;
@@ -66,11 +66,11 @@
 }
 
 .subject-select:hover {
-  background: #f0f4ff;
+  background: #ffecf0;
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #FF6B9D 0%, #FFC75F 100%);
   color: white;
   border: none;
   padding: 10px 20px;
@@ -83,13 +83,13 @@
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 6px 20px rgba(255, 107, 157, 0.4);
 }
 
 .btn-secondary {
   background: white;
-  color: #667eea;
-  border: 2px solid #667eea;
+  color: #FF6B9D;
+  border: 2px solid #FF6B9D;
   padding: 10px 20px;
   border-radius: 10px;
   font-size: 1rem;
@@ -99,7 +99,7 @@
 }
 
 .btn-secondary:hover {
-  background: #667eea;
+  background: #FF6B9D;
   color: white;
   transform: translateY(-2px);
 }
@@ -176,7 +176,7 @@
 
 .score-input {
   padding: 5px 10px;
-  border: 2px solid #667eea;
+  border: 2px solid #FF6B9D;
   border-radius: 8px;
   font-size: 1rem;
   font-weight: 600;
@@ -247,7 +247,7 @@
 }
 
 .evaluation-table thead {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #FF6B9D 0%, #FFC75F 100%);
   color: white;
 }
 
@@ -546,7 +546,7 @@
 }
 
 .stats strong {
-  color: #667eea;
+  color: #FF6B9D;
   font-size: 1.1rem;
 }
 
@@ -745,9 +745,9 @@
 }
 
 .subject-item:hover {
-  border-color: #667eea;
+  border-color: #FF6B9D;
   transform: translateX(5px);
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+  box-shadow: 0 4px 12px rgba(255, 107, 157, 0.2);
 }
 
 .subject-name {
@@ -805,7 +805,7 @@
 
 .btn-add-subject {
   width: 100%;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #FF6B9D 0%, #FFC75F 100%);
   color: white;
   border: none;
   padding: 15px;
@@ -814,7 +814,7 @@
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s;
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 4px 12px rgba(255, 107, 157, 0.3);
 }
 
 .btn-add-subject:hover {

@@ -145,7 +145,7 @@
 }
 
 .reset-btn {
-  background: #667eea;
+  background: #FF6B9D;
   color: white;
   border: none;
   padding: 14px 32px;
@@ -253,12 +253,12 @@
 .final-score {
   font-size: 1.8rem;
   font-weight: 700;
-  color: #667eea;
+  color: #FF6B9D;
   margin-top: 16px;
 }
 
 .play-again-btn {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #FF6B9D 0%, #FFC75F 100%);
   color: white;
   border: none;
   padding: 16px 40px;

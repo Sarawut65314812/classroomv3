@@ -1,6 +1,6 @@
 .play-matching-page, .matching-setup {
   min-height: 100vh;
-  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  background: linear-gradient(135deg, #FFD6E8 0%, #FFE5B4 100%);
   padding: 20px;
 }
 
@@ -23,7 +23,7 @@
 }
 
 .info-banner {
-  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  background: linear-gradient(135deg, #FFB347 0%, #FF6B9D 100%);
   color: white;
   padding: 15px 25px;
   border-radius: 15px;

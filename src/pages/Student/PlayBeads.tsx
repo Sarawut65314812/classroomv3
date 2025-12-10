@@ -33,16 +33,16 @@ function PlayBeads() {
     }
   }, [started])
 
-  // Sample sequence for demo
-  const sampleSequence = [0, 1, 2, 3, 4, 5]
+  // Generate sample sequence based on beadCount
+  const sampleSequence = Array.from({ length: beadCount }, (_, i) => i)
 
-  // Sample baskets for demo
+  // Sample baskets for demo - matching BEAD_COLORS from FloatingBeadsBoard
   const sampleBaskets: Basket[] = [
     {
       id: 'red',
-      x: 100,
+      x: 50,
       y: 450,
-      width: 150,
+      width: 130,
       height: 100,
       color: '#ef4444',
       label: '🔴 แดง',
@@ -50,9 +50,9 @@ function PlayBeads() {
     },
     {
       id: 'blue',
-      x: 300,
+      x: 190,
       y: 450,
-      width: 150,
+      width: 130,
       height: 100,
       color: '#3b82f6',
       label: '🔵 น้ำเงิน',
@@ -60,9 +60,9 @@ function PlayBeads() {
     },
     {
       id: 'green',
-      x: 500,
+      x: 330,
       y: 450,
-      width: 150,
+      width: 130,
       height: 100,
       color: '#22c55e',
       label: '🟢 เขียว',
@@ -70,13 +70,33 @@ function PlayBeads() {
     },
     {
       id: 'yellow',
-      x: 700,
+      x: 470,
       y: 450,
-      width: 150,
+      width: 130,
       height: 100,
       color: '#f59e0b',
       label: '🟡 เหลือง',
       acceptedColors: ['#f59e0b']
+    },
+    {
+      id: 'purple',
+      x: 610,
+      y: 450,
+      width: 130,
+      height: 100,
+      color: '#a855f7',
+      label: '🟣 ม่วง',
+      acceptedColors: ['#a855f7']
+    },
+    {
+      id: 'pink',
+      x: 750,
+      y: 450,
+      width: 130,
+      height: 100,
+      color: '#ec4899',
+      label: '🌸 ชมพู',
+      acceptedColors: ['#ec4899']
     }
   ]
 

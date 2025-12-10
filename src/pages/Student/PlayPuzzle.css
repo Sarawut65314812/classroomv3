@@ -1,6 +1,6 @@
 .puzzle-setup, .puzzle-page {
   min-height: 100vh;
-  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  background: linear-gradient(135deg, #FFD6E8 0%, #FFE5B4 100%);
   padding: 20px;
   animation: fadeIn 0.5s ease-in;
 }
@@ -44,7 +44,7 @@
 }
 
 .info-banner {
-  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  background: linear-gradient(135deg, #FFB347 0%, #FF6B9D 100%);
   color: white;
   padding: 15px 25px;
   border-radius: 15px;
@@ -52,7 +52,7 @@
   font-size: 1.1rem;
   font-weight: bold;
   margin-bottom: 20px;
-  box-shadow: 0 4px 15px rgba(17, 153, 142, 0.3);
+  box-shadow: 0 4px 15px rgba(255, 107, 157, 0.3);
 }
 
 .config-list {
@@ -77,12 +77,12 @@
 }
 
 .config-list::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #FF6B9D 0%, #FFC75F 100%);
   border-radius: 10px;
 }
 
 .config-list::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(135deg, #5568d3 0%, #6a3f8f 100%);
+  background: linear-gradient(135deg, #FF5585 0%, #FFB347 100%);
 }
 
 .config-item {
@@ -105,7 +105,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+  background: linear-gradient(135deg, rgba(255, 107, 157, 0.1), rgba(255, 199, 95, 0.1));
   opacity: 0;
   transition: opacity 0.3s;
   pointer-events: none;
@@ -113,8 +113,8 @@
 
 .config-item:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.25);
-  border-color: #667eea;
+  box-shadow: 0 8px 25px rgba(255, 107, 157, 0.25);
+  border-color: #FF6B9D;
 }
 
 .config-item:hover::before {
@@ -122,14 +122,14 @@
 }
 
 .config-item.selected {
-  border-color: #667eea;
-  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.3);
+  border-color: #FF6B9D;
+  box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.3);
   animation: pulse 2s infinite;
 }
 
 @keyframes pulse {
-  0%, 100% { box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.3); }
-  50% { box-shadow: 0 0 0 6px rgba(102, 126, 234, 0.2); }
+  0%, 100% { box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.3); }
+  50% { box-shadow: 0 0 0 6px rgba(255, 107, 157, 0.2); }
 }
 
 .config-item img {
@@ -171,7 +171,7 @@
   border-radius: 20px;
   font-size: 0.85rem;
   font-weight: bold;
-  background: #667eea;
+  background: #FF6B9D;
   color: white;
 }
 
@@ -250,9 +250,9 @@
 }
 
 .upload-label:hover {
-  border-color: #667eea;
+  border-color: #FF6B9D;
   transform: scale(1.02);
-  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.15);
+  box-shadow: 0 8px 20px rgba(255, 107, 157, 0.15);
 }
 
 .upload-label:hover::after {
@@ -323,7 +323,7 @@
   width: 0;
   height: 0;
   border-radius: 50%;
-  background: rgba(102, 126, 234, 0.1);
+  background: rgba(255, 107, 157, 0.1);
   transform: translate(-50%, -50%);
   transition: width 0.4s, height 0.4s;
 }
@@ -334,17 +334,17 @@
 }
 
 .difficulty-btn:hover {
-  border-color: #667eea;
+  border-color: #FF6B9D;
   transform: translateY(-4px);
-  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.25);
+  box-shadow: 0 10px 30px rgba(255, 107, 157, 0.25);
 }
 
 .difficulty-btn.active {
-  border-color: #667eea;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-color: #FF6B9D;
+  background: linear-gradient(135deg, #FF6B9D 0%, #FFC75F 100%);
   color: white;
   transform: scale(1.05);
-  box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 12px 35px rgba(255, 107, 157, 0.4);
 }
 
 .difficulty-btn:disabled {
@@ -574,7 +574,7 @@
 }
 
 .toast.success {
-  background: linear-gradient(135deg, #11998e, #38ef7d);
+  background: linear-gradient(135deg, #FFB347, #FF6B9D);
 }
 
 .toast.error {

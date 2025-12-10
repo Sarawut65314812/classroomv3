@@ -23,7 +23,7 @@
 }
 
 .canvas-container {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #FF6B9D 0%, #FFC75F 100%);
   border-radius: 16px;
   padding: 20px;
   box-shadow: 0 8px 32px rgba(0,0,0,0.1);
@@ -34,7 +34,7 @@
 .final-score {
   font-size: 1.8rem;
   font-weight: 700;
-  color: #667eea;
+  color: #FF6B9D;
   margin-top: 16px;
 }
 

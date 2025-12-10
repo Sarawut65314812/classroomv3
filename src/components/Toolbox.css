@@ -41,6 +41,7 @@
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 8px;
+  margin-bottom: 12px;
 }
 
 .color-btn {
@@ -69,7 +70,7 @@
   border-radius: 4px;
   outline: none;
   -webkit-appearance: none;
-  background: linear-gradient(to right, #ccc, #667eea);
+  background: linear-gradient(to right, #ccc, #FF6B9D);
   cursor: pointer;
 }
 
@@ -78,7 +79,7 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: #667eea;
+  background: #FF6B9D;
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(0,0,0,0.2);
 }
@@ -87,7 +88,7 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: #667eea;
+  background: #FF6B9D;
   cursor: pointer;
   border: none;
   box-shadow: 0 2px 8px rgba(0,0,0,0.2);
@@ -107,7 +108,7 @@
   font-size: 1.1rem;
   font-weight: 600;
   margin-bottom: 8px;
-  background: #667eea;
+  background: #FF6B9D;
   color: white;
   transition: all 0.3s ease;
   min-height: 48px;
@@ -181,3 +182,37 @@
   box-shadow: 0 4px 12px rgba(79, 70, 229, 0.5);
   transform: translateY(-2px);
 }
+
+.color-picker-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #f5f5f5;
+  border-radius: 8px;
+  margin-top: 8px;
+}
+
+.color-picker {
+  width: 60px;
+  height: 50px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.color-picker:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+.color-code {
+  font-family: 'Courier New', monospace;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #333;
+  flex: 1;
+  text-align: center;
+}
+

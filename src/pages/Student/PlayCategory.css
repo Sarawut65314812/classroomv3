@@ -1,7 +1,7 @@
 /* Setup Page */
 .category-setup {
   min-height: 100vh;
-  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+  background: linear-gradient(135deg, #FFD6E8 0%, #FFE5B4 100%);
   padding: 20px;
 }
 
@@ -19,7 +19,7 @@
 }
 
 .back-btn {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #FF6B9D 0%, #FFC75F 100%);
   border: none;
   padding: 12px 24px;
   border-radius: 12px;
@@ -42,7 +42,7 @@
 }
 
 .info-banner {
-  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  background: linear-gradient(135deg, #FFB347 0%, #FF6B9D 100%);
   color: white;
   padding: 15px 25px;
   border-radius: 15px;
@@ -620,13 +620,13 @@
 }
 
 .play-again-btn {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #FF6B9D 0%, #FFC75F 100%);
   color: white;
   flex: 1;
 }
 
 .back-home-btn {
-  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  background: linear-gradient(135deg, #00D2FC 0%, #00B4D8 100%);
   color: white;
   flex: 1;
 }

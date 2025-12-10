@@ -1,6 +1,6 @@
 .coloring-page {
   min-height: 100vh;
-  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+  background: linear-gradient(135deg, #FFD6E8 0%, #FFE5B4 100%);
   padding: 20px;
 }
 
@@ -23,7 +23,7 @@
 }
 
 .back-btn, .change-image-btn {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #FF6B9D 0%, #FFC75F 100%);
   border: none;
   padding: 12px 24px;
   border-radius: 12px;
