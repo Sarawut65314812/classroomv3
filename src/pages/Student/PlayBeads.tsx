@@ -107,6 +107,7 @@ function PlayBeads() {
 
   const handleComplete = (score: number) => {
     console.log('Completed with score:', score)
+    audioManager.playEndgame()
   }
 
   const toggleMusic = () => {

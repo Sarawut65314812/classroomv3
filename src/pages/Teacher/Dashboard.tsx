@@ -120,12 +120,12 @@ function Dashboard() {
           </button>
           <button className="link-card" onClick={() => navigate('/teacher/matching')}>
             <span className="icon">🔗</span>
-            <span className="title">จัดการเกมจับคู่</span>
+            <span className="title">จัดการเกมโยงเส้นจับคู่</span>
             <span className="desc">เพิ่ม/แก้ไข คู่รูปภาพ</span>
           </button>
           <button className="link-card" onClick={() => navigate('/teacher/shadow')}>
             <span className="icon">🌓</span>
-            <span className="title">จัดการเกมจับเงา</span>
+            <span className="title">จัดการเกมลากเงาให้ตรง</span>
             <span className="desc">เพิ่ม/แก้ไข รูปกับเงา</span>
           </button>
           <button className="link-card" onClick={() => navigate('/teacher/puzzle')}>

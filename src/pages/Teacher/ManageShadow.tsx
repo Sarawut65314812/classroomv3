@@ -14,7 +14,8 @@ function ManageShadow() {
   const [editingId, setEditingId] = useState<string | null>(null)
   const [formData, setFormData] = useState({
     realImage: '',
-    shadowImage: ''
+    shadowImage: '',
+    autoShadow: true // สร้างเงาอัตโนมัติ
   })
 
   useEffect(() => {
@@ -71,9 +72,41 @@ function ManageShadow() {
     return positions[0]
   }
 
-  const handleSubmit = () => {
-    if (!formData.realImage || !formData.shadowImage) {
-      alert('กรุณาเลือกรูปจริงและรูปเงา')
+  const createShadowImage = (imageUrl: string): Promise<string> => {
+    return new Promise((resolve) => {
+      const img = new Image()
+      img.crossOrigin = 'anonymous'
+      img.onload = () => {
+        const canvas = document.createElement('canvas')
+        canvas.width = img.width
+        canvas.height = img.height
+        const ctx = canvas.getContext('2d')!
+        
+        // วาดรูปเป็นเงา (สีดำทึบ)
+        ctx.fillStyle = 'black'
+        ctx.fillRect(0, 0, canvas.width, canvas.height)
+        ctx.globalCompositeOperation = 'destination-in'
+        ctx.drawImage(img, 0, 0)
+        
+        resolve(canvas.toDataURL())
+      }
+      img.src = imageUrl
+    })
+  }
+
+  const handleSubmit = async () => {
+    if (!formData.realImage) {
+      alert('กรุณาเลือกรูปภาพ')
+      return
+    }
+
+    // สร้างรูปเงาอัตโนมัติถ้าเปิดใช้งาน
+    const shadowImage = formData.autoShadow 
+      ? await createShadowImage(formData.realImage)
+      : formData.shadowImage
+
+    if (!shadowImage) {
+      alert('กรุณาเลือกรูปเงาหรือเปิดการสร้างเงาอัตโนมัติ')
       return
     }
 
@@ -81,7 +114,7 @@ function ManageShadow() {
       // แก้ไขรายการเดิม
       const updatedItems = items.map(item => 
         item.id === editingId 
-          ? { ...item, realImage: formData.realImage, shadowImage: formData.shadowImage }
+          ? { ...item, realImage: formData.realImage, shadowImage }
           : item
       )
       localStorage.setItem('classroom_shadow_items', JSON.stringify(updatedItems))
@@ -89,7 +122,8 @@ function ManageShadow() {
       // เพิ่มรายการใหม่
       const position = generateNonOverlappingPositions(items)
       addShadowItem({
-        ...formData,
+        realImage: formData.realImage,
+        shadowImage,
         ...position,
         placed: false
       })
@@ -103,13 +137,14 @@ function ManageShadow() {
     setEditingId(item.id)
     setFormData({
       realImage: item.realImage,
-      shadowImage: item.shadowImage
+      shadowImage: item.shadowImage,
+      autoShadow: false // ปิดโหมดอัตโนมัติเมื่อแก้ไข
     })
     setShowForm(true)
   }
 
   const resetForm = () => {
-    setFormData({ realImage: '', shadowImage: '' })
+    setFormData({ realImage: '', shadowImage: '', autoShadow: true })
     setEditingId(null)
     setShowForm(false)
   }
@@ -155,6 +190,17 @@ function ManageShadow() {
         <div className="shadow-form">
           <h2>{editingId ? '✏️ แก้ไขรายการ' : '➕ เพิ่มรายการใหม่'}</h2>
           
+          <div className="auto-shadow-toggle">
+            <label>
+              <input
+                type="checkbox"
+                checked={formData.autoShadow}
+                onChange={(e) => setFormData({ ...formData, autoShadow: e.target.checked })}
+              />
+              <span>🪄 สร้างรูปเงาอัตโนมัติ (แนะนำ)</span>
+            </label>
+          </div>
+
           <div className="form-row">
             <div className="form-column">
               <h3>รูปจริง</h3>
@@ -190,39 +236,41 @@ function ManageShadow() {
               )}
             </div>
 
-            <div className="form-column">
-              <h3>รูปเงา</h3>
-              {formData.shadowImage ? (
-                <div className="selected-image">
-                  <img src={formData.shadowImage} alt="Shadow" />
-                  <button onClick={() => setFormData({ ...formData, shadowImage: '' })}>
-                    ❌ ลบ
-                  </button>
-                </div>
-              ) : (
-                <div className="image-options">
-                  <label className="upload-btn">
-                    📤 อัปโหลด
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={(e) => handleImageUpload(e, 'shadow')}
-                      style={{ display: 'none' }}
-                    />
-                  </label>
-                  <div className="gallery-images">
-                    {images.map(img => (
-                      <img
-                        key={img.id}
-                        src={img.url}
-                        alt={img.name}
-                        onClick={() => setFormData({ ...formData, shadowImage: img.url })}
-                      />
-                    ))}
+            {!formData.autoShadow && (
+              <div className="form-column">
+                <h3>รูปเงา</h3>
+                {formData.shadowImage ? (
+                  <div className="selected-image">
+                    <img src={formData.shadowImage} alt="Shadow" />
+                    <button onClick={() => setFormData({ ...formData, shadowImage: '' })}>
+                      ❌ ลบ
+                    </button>
                   </div>
-                </div>
-              )}
-            </div>
+                ) : (
+                  <div className="image-options">
+                    <label className="upload-btn">
+                      📤 อัปโหลด
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => handleImageUpload(e, 'shadow')}
+                        style={{ display: 'none' }}
+                      />
+                    </label>
+                    <div className="gallery-images">
+                      {images.map(img => (
+                        <img
+                          key={img.id}
+                          src={img.url}
+                          alt={img.name}
+                          onClick={() => setFormData({ ...formData, shadowImage: img.url })}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
 
           <div className="form-actions">

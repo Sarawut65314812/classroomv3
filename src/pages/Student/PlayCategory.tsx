@@ -70,7 +70,7 @@ function PlayCategory() {
   const handleStart = () => {
     // Shuffle items
     const shuffled = [...items].sort(() => Math.random() - 0.5)
-    setItems(shuffled)
+    setItems(shuffled.map(item => ({ ...item, placed: false, placedInCategoryId: undefined })))
     setScore(0)
     setCompleted(false)
     setStarted(true)
@@ -79,7 +79,22 @@ function PlayCategory() {
 
   const handleDrop = (itemId: string, targetCategoryId: string) => {
     const item = items.find(i => i.id === itemId)
-    if (!item || item.placed) return
+    if (!item) return
+    
+    // ถ้าวางซ้ำที่เดิม ไม่ทำอะไร
+    if (item.placed && item.placedInCategoryId === targetCategoryId) {
+      return
+    }
+    
+    // ถ้าเคยวางไว้แล้ว ต้องหักคะแนนเดิมก่อน
+    if (item.placed && item.placedInCategoryId) {
+      const wasCorrect = item.categoryId === item.placedInCategoryId
+      if (wasCorrect) {
+        setScore(prev => Math.max(0, prev - 10)) // หักคะแนนที่ได้มา
+      } else {
+        setScore(prev => prev + 5) // คืนคะแนนที่หักไป
+      }
+    }
 
     const isCorrect = item.categoryId === targetCategoryId
 
@@ -97,23 +112,39 @@ function PlayCategory() {
       setScore(prev => Math.max(0, prev - 5))
     }
 
-    // Check if all items are placed
-    const allPlaced = items.filter(i => i.id !== itemId).every(i => i.placed)
-    if (allPlaced) {
-      setTimeout(() => {
-        const correctCount = items.filter(i => 
-          i.placed && i.categoryId === i.placedInCategoryId
-        ).length + (isCorrect ? 1 : 0)
+    // Check if all items are placed (after this drop)
+    setTimeout(() => {
+      setItems(currentItems => {
+        const allPlaced = currentItems.every(i => i.placed)
         
-        if (correctCount === items.length) {
-          setCompleted(true)
-          audioManager.playEndgame()
+        if (allPlaced) {
+          const allCorrect = currentItems.every(i => 
+            i.placed && i.categoryId === i.placedInCategoryId
+          )
+          
+          if (allCorrect) {
+            setCompleted(true)
+            audioManager.playEndgame()
+          }
         }
-      }, 300)
-    }
+        
+        return currentItems
+      })
+    }, 500)
   }
 
   const handleRemove = (itemId: string) => {
+    const item = items.find(i => i.id === itemId)
+    if (!item || !item.placed) return
+    
+    // หักคะแนนตามที่วางไว้
+    const wasCorrect = item.categoryId === item.placedInCategoryId
+    if (wasCorrect) {
+      setScore(prev => Math.max(0, prev - 10))
+    } else {
+      setScore(prev => prev + 5) // คืนคะแนนที่หักไป
+    }
+    
     setItems(prevItems => prevItems.map(i => 
       i.id === itemId 
         ? { ...i, placed: false, placedInCategoryId: undefined } 
@@ -407,11 +438,20 @@ interface PlacedItemProps {
 function PlacedItem({ item, categoryColor, onRemove }: PlacedItemProps) {
   const isCorrect = item.categoryId === item.placedInCategoryId
 
+  // ทำให้ลากได้อีกครั้ง
+  const [{ isDragging }, drag] = useDrag(() => ({
+    type: 'CATEGORY_ITEM',
+    item: { id: item.id },
+    collect: (monitor) => ({
+      isDragging: monitor.isDragging()
+    })
+  }), [item.id])
+
   return (
     <div 
-      className={`placed-item ${isCorrect ? 'correct' : 'incorrect'}`}
-      onClick={() => onRemove(item.id)}
-      title="คลิกเพื่อนำออก"
+      ref={drag}
+      className={`placed-item ${isCorrect ? 'correct' : 'incorrect'} ${isDragging ? 'dragging' : ''}`}
+      title="ลากเพื่อย้าย หรือคลิกเพื่อนำออก"
     >
       {item.imageUrl ? (
         <img src={item.imageUrl} alt={item.name} />
@@ -422,6 +462,16 @@ function PlacedItem({ item, categoryColor, onRemove }: PlacedItemProps) {
       <div className="correctness-indicator">
         {isCorrect ? '✓' : '✗'}
       </div>
+      <button 
+        className="remove-btn"
+        onClick={(e) => {
+          e.stopPropagation()
+          onRemove(item.id)
+        }}
+        title="นำออก"
+      >
+        ✕
+      </button>
     </div>
   )
 }
