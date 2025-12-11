@@ -22,7 +22,7 @@ function HomePage() {
         👩‍🏫 จัดการห้องเรียน
       </Link>
       
-      <h1 className="home-title">🎨 ห้องเรียนสนุก 🎮</h1>
+      <h1 className="home-title">🎨 สตูดิโอห้องเรียนมหาสนุก 🎮</h1>
       
       <div className="game-cards">
         {games.map(game => (

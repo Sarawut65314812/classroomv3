@@ -326,6 +326,169 @@
   }
 }
 
+/* Smart TV & 4K Displays (>= 1920px) */
+@media (min-width: 1920px) {
+  .puzzle-board-container {
+    max-width: 1800px;
+    padding: 30px;
+  }
+
+  .puzzle-controls {
+    gap: 25px;
+    margin-bottom: 35px;
+  }
+
+  .hint-btn, .shuffle-btn {
+    padding: 22px 45px;
+    font-size: 1.8rem;
+    border-radius: 18px;
+    min-height: 75px;
+  }
+
+  .puzzle-game-layout {
+    max-width: 1800px;
+    gap: 50px;
+  }
+
+  .puzzle-grid {
+    gap: 10px;
+    padding: 25px;
+    border-radius: 24px;
+  }
+
+  .board-slot {
+    border-width: 5px;
+    border-radius: 12px;
+  }
+
+  .slot-hint-number {
+    font-size: 3rem;
+  }
+
+  .pieces-container {
+    padding: 25px;
+    border-radius: 24px;
+    gap: 15px;
+  }
+
+  .pieces-tray {
+    padding: 25px;
+    border-radius: 20px;
+  }
+
+  .pieces-tray h3 {
+    font-size: 2rem;
+    margin-bottom: 25px;
+  }
+
+  .pieces-scroll {
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .piece-wrapper {
+    min-width: 140px;
+    min-height: 140px;
+  }
+
+  .draggable-piece {
+    border-width: 5px;
+    border-radius: 12px;
+  }
+
+  .empty-tray-message {
+    font-size: 1.6rem;
+  }
+
+  .completion-modal {
+    padding: 25px;
+  }
+
+  .completion-message {
+    padding: 60px 80px;
+    border-radius: 30px;
+  }
+
+  .completion-icon {
+    font-size: 8rem;
+    margin-bottom: 25px;
+  }
+
+  .completion-message h2 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+  }
+
+  .completion-message p {
+    font-size: 2rem;
+    margin-bottom: 40px;
+  }
+
+  .completion-buttons {
+    gap: 20px;
+  }
+
+  .completion-btn {
+    padding: 20px 50px;
+    font-size: 1.8rem;
+    border-radius: 18px;
+  }
+}
+
+/* Large Desktop (1600-1919px) */
+@media (min-width: 1600px) and (max-width: 1919px) {
+  .puzzle-board-container {
+    max-width: 1500px;
+    padding: 25px;
+  }
+
+  .hint-btn, .shuffle-btn {
+    padding: 18px 36px;
+    font-size: 1.5rem;
+    min-height: 65px;
+  }
+
+  .puzzle-game-layout {
+    max-width: 1500px;
+    gap: 40px;
+  }
+
+  .puzzle-grid {
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .slot-hint-number {
+    font-size: 2.2rem;
+  }
+
+  .pieces-tray h3 {
+    font-size: 1.6rem;
+  }
+
+  .piece-wrapper {
+    min-width: 120px;
+    min-height: 120px;
+  }
+
+  .completion-icon {
+    font-size: 6rem;
+  }
+
+  .completion-message h2 {
+    font-size: 2.8rem;
+  }
+
+  .completion-message p {
+    font-size: 1.6rem;
+  }
+
+  .completion-btn {
+    padding: 18px 40px;
+    font-size: 1.5rem;
+  }
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;

@@ -158,8 +158,11 @@ function Dashboard() {
         <button 
           className={`tab-btn ${activeTab === 'progress' ? 'active' : ''}`}
           onClick={() => setActiveTab('progress')}
+          disabled
+          style={{ opacity: 0.5, cursor: 'not-allowed' }}
+          title="กำลังพัฒนา"
         >
-          📊 สถิติการเรียน
+          📊 สถิติการเรียน (กำลังพัฒนา)
         </button>
       </div>
 
@@ -289,49 +292,24 @@ function Dashboard() {
           </div>
         )}
 
-        {/* Progress Tab */}
+        {/* Progress Tab - Coming Soon */}
         {activeTab === 'progress' && (
           <div className="progress-management">
-            <div className="progress-header">
-              <h2>สถิติการเรียน</h2>
-              <button onClick={exportProgressCSV} className="export-btn">
-                📊 Export CSV
-              </button>
+            <div className="coming-soon-box">
+              <div className="coming-soon-icon">🚧</div>
+              <h2>ฟีเจอร์สถิติการเรียน</h2>
+              <p className="coming-soon-text">กำลังอยู่ระหว่างการพัฒนา</p>
+              <p className="coming-soon-description">
+                เร็วๆ นี้คุณจะสามารถดูสถิติการเรียนของนักเรียน<br />
+                ติดตามความคืบหน้า และส่งออกรายงานได้
+              </p>
+              <div className="coming-soon-features">
+                <div className="feature-item">✓ ดูคะแนนนักเรียนแต่ละคน</div>
+                <div className="feature-item">✓ ติดตามความคืบหน้า</div>
+                <div className="feature-item">✓ ส่งออกรายงาน CSV</div>
+                <div className="feature-item">✓ วิเคราะห์ข้อมูลเชิงลึก</div>
+              </div>
             </div>
-
-            {progress.length === 0 ? (
-              <div className="empty-state">
-                <p>ยังไม่มีข้อมูลการเล่นเกม</p>
-                <small>ข้อมูลจะแสดงเมื่อนักเรียนเล่นเกมเสร็จ</small>
-              </div>
-            ) : (
-              <div className="progress-table-wrapper">
-                <table className="progress-table">
-                  <thead>
-                    <tr>
-                      <th>#</th>
-                      <th>ชื่อนักเรียน</th>
-                      <th>เกม</th>
-                      <th>คะแนน</th>
-                      <th>เวลาที่เล่น</th>
-                      <th>ใช้เวลา</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {progress.map((p, index) => (
-                      <tr key={index}>
-                        <td>{index + 1}</td>
-                        <td>{p.studentName}</td>
-                        <td>{p.gameName}</td>
-                        <td><span className="score-badge">{p.score}</span></td>
-                        <td>{new Date(p.completedAt).toLocaleString('th-TH')}</td>
-                        <td>{Math.floor(p.duration / 60)}:{(p.duration % 60).toString().padStart(2, '0')}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
           </div>
         )}
       </div>

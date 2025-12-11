@@ -597,6 +597,193 @@
 }
 
 /* Responsive Design */
+
+/* Smart TV & 4K Displays (>= 1920px) */
+@media (min-width: 1920px) {
+  .puzzle-setup, .puzzle-page {
+    padding: 40px;
+  }
+
+  .setup-header h1, .puzzle-header h1 {
+    font-size: 4rem;
+  }
+
+  .back-btn, .music-toggle-btn {
+    font-size: 2rem !important;
+    padding: 20px 40px !important;
+    border-radius: 16px !important;
+  }
+
+  .setup-container {
+    max-width: 1600px;
+  }
+
+  .setup-card {
+    padding: 50px;
+    border-radius: 30px;
+  }
+
+  .setup-card h2 {
+    font-size: 2.8rem;
+    margin-bottom: 35px;
+  }
+
+  .info-banner {
+    font-size: 1.8rem;
+    padding: 25px 40px;
+    border-radius: 20px;
+  }
+
+  .config-list {
+    gap: 30px;
+    padding: 15px 10px 35px 10px;
+  }
+
+  .config-item {
+    min-width: 320px;
+    max-width: 320px;
+    border-width: 4px;
+    border-radius: 18px;
+  }
+
+  .config-item img {
+    height: 220px;
+  }
+
+  .config-info {
+    padding: 20px;
+  }
+
+  .config-info h3 {
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+  }
+
+  .difficulty-badge {
+    font-size: 1.2rem;
+    padding: 8px 18px;
+  }
+
+  .difficulty-buttons {
+    gap: 25px;
+  }
+
+  .difficulty-btn {
+    padding: 35px 30px !important;
+    border-radius: 20px !important;
+  }
+
+  .difficulty-icon {
+    font-size: 4.5rem !important;
+    margin-bottom: 15px !important;
+  }
+
+  .difficulty-name {
+    font-size: 1.8rem !important;
+  }
+
+  .difficulty-desc {
+    font-size: 1.2rem !important;
+  }
+
+  .upload-placeholder .upload-icon {
+    font-size: 6rem !important;
+  }
+
+  .upload-placeholder .upload-text {
+    font-size: 2rem !important;
+  }
+
+  .upload-placeholder .upload-hint {
+    font-size: 1.4rem !important;
+  }
+
+  .preview-image {
+    max-height: 500px !important;
+  }
+
+  .start-btn {
+    font-size: 2rem !important;
+    padding: 25px 60px !important;
+    border-radius: 20px !important;
+  }
+
+  .divider {
+    font-size: 1.6rem;
+    margin: 50px 0;
+  }
+
+  .toast {
+    font-size: 1.6rem;
+    padding: 25px 40px;
+    border-radius: 18px;
+    top: 40px;
+    right: 40px;
+    max-width: 600px;
+  }
+
+  .mascot {
+    bottom: 60px;
+    right: 60px;
+  }
+
+  .mascot-avatar {
+    font-size: 7rem;
+  }
+
+  .mascot-speech {
+    font-size: 2rem;
+    padding: 20px 35px;
+    border-radius: 30px;
+  }
+
+  .mascot-speech::before {
+    top: -15px;
+    right: 40px;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-bottom: 15px solid white;
+  }
+}
+
+/* Large Desktop (1600-1919px) */
+@media (min-width: 1600px) and (max-width: 1919px) {
+  .setup-header h1, .puzzle-header h1 {
+    font-size: 3rem;
+  }
+
+  .back-btn, .music-toggle-btn {
+    font-size: 1.5rem !important;
+    padding: 16px 32px !important;
+  }
+
+  .setup-card {
+    padding: 40px;
+  }
+
+  .setup-card h2 {
+    font-size: 2.2rem;
+  }
+
+  .config-item {
+    min-width: 260px;
+    max-width: 260px;
+  }
+
+  .config-item img {
+    height: 180px;
+  }
+
+  .mascot-avatar {
+    font-size: 5rem;
+  }
+
+  .mascot-speech {
+    font-size: 1.4rem;
+  }
+}
+
+/* Tablet & Mobile */
 @media (max-width: 768px) {
   .setup-container {
     padding: 0 10px;
