@@ -23,9 +23,10 @@ function PlayColoring() {
   const [isEraser, setIsEraser] = useState(false)
   const [coloringImages, setColoringImages] = useState<any[]>([])
   const [isStarted, setIsStarted] = useState(false)
-  const [canvasSize, setCanvasSize] = useState({ width: 1200, height: 800 })
+  const [canvasSize, setCanvasSize] = useState({ width: 800, height: 600 })
   const [isMusicPlaying, setIsMusicPlaying] = useState(true)
   const stageRef = useRef<any>(null)
+  const containerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     // Load images from teacher and default images
@@ -33,6 +34,131 @@ function PlayColoring() {
     const allImages = [...defaultColoringImages, ...teacherImages]
     setColoringImages(allImages)
   }, [])
+
+  // Calculate responsive canvas size - รองรับทุกอุปกรณ์รวม Smart TV
+  useEffect(() => {
+    const updateCanvasSize = () => {
+      if (!isStarted) return
+      
+      // Get actual viewport dimensions
+      const viewportWidth = window.innerWidth
+      const viewportHeight = window.innerHeight
+      
+      // Reserve space for UI elements
+      const headerHeight = 100
+      const paddingSpace = 60
+      
+      // Calculate available space
+      const availableWidth = viewportWidth - paddingSpace
+      const availableHeight = viewportHeight - headerHeight - 80
+      
+      // Dynamic max size based on screen resolution
+      let maxWidth: number
+      let maxHeight: number
+      
+      // Smart TV / 4K Displays (>= 1920px)
+      if (viewportWidth >= 1920) {
+        // ใช้พื้นที่ 70% ของหน้าจอ แต่ไม่เกิน 1800px
+        maxWidth = Math.min(availableWidth * 0.7, 1800)
+        maxHeight = Math.min(availableHeight * 0.85, 1200)
+      }
+      // Large Desktop (1600-1919px)
+      else if (viewportWidth >= 1600) {
+        maxWidth = Math.min(availableWidth * 0.75, 1400)
+        maxHeight = Math.min(availableHeight * 0.85, 1000)
+      }
+      // Desktop (1200-1599px)
+      else if (viewportWidth >= 1200) {
+        maxWidth = Math.min(availableWidth * 0.8, 1100)
+        maxHeight = Math.min(availableHeight * 0.85, 850)
+      }
+      // Tablet Landscape / Small Desktop (900-1199px)
+      else if (viewportWidth >= 900) {
+        maxWidth = Math.min(availableWidth * 0.85, 850)
+        maxHeight = Math.min(availableHeight * 0.85, 700)
+      }
+      // Tablet Portrait (768-899px)
+      else if (viewportWidth >= 768) {
+        maxWidth = availableWidth * 0.9
+        maxHeight = availableHeight * 0.8
+      }
+      // Mobile (< 768px)
+      else {
+        maxWidth = availableWidth
+        maxHeight = availableHeight * 0.75
+      }
+      
+      // Ensure minimum usable size
+      const minDimension = viewportWidth >= 1920 ? 600 : 300
+      maxWidth = Math.max(maxWidth, minDimension)
+      maxHeight = Math.max(maxHeight, minDimension)
+      
+      // Calculate final canvas size
+      if (image) {
+        // Maintain image aspect ratio
+        const imgRatio = image.width / image.height
+        const maxRatio = maxWidth / maxHeight
+        
+        let newWidth: number, newHeight: number
+        
+        if (imgRatio > maxRatio) {
+          // Wider image - fit to width
+          newWidth = maxWidth
+          newHeight = maxWidth / imgRatio
+        } else {
+          // Taller image - fit to height
+          newHeight = maxHeight
+          newWidth = maxHeight * imgRatio
+        }
+        
+        // Ensure not too small on large screens
+        if (viewportWidth >= 1920) {
+          const minSize = 700
+          if (newWidth < minSize || newHeight < minSize) {
+            const scale = minSize / Math.min(newWidth, newHeight)
+            newWidth *= scale
+            newHeight *= scale
+          }
+        }
+        
+        setCanvasSize({ 
+          width: Math.floor(newWidth), 
+          height: Math.floor(newHeight) 
+        })
+      } else {
+        // Blank canvas - use 4:3 aspect ratio
+        const ratio = 4 / 3
+        let newWidth = maxWidth
+        let newHeight = maxWidth / ratio
+        
+        if (newHeight > maxHeight) {
+          newHeight = maxHeight
+          newWidth = maxHeight * ratio
+        }
+        
+        setCanvasSize({ 
+          width: Math.floor(newWidth), 
+          height: Math.floor(newHeight) 
+        })
+      }
+    }
+    
+    // Initial size calculation
+    updateCanvasSize()
+    
+    // Update on window resize
+    window.addEventListener('resize', updateCanvasSize)
+    window.addEventListener('orientationchange', updateCanvasSize)
+    
+    // Delayed recalculation for DOM rendering
+    const timer = setTimeout(updateCanvasSize, 150)
+    
+    return () => {
+      window.removeEventListener('resize', updateCanvasSize)
+      window.removeEventListener('orientationchange', updateCanvasSize)
+      clearTimeout(timer)
+    }
+  }, [isStarted, image])
 
   // Play/Pause background music
   useEffect(() => {
@@ -115,21 +241,10 @@ function PlayColoring() {
         const img = new window.Image()
         img.src = event.target?.result as string
         img.onload = () => {
-          // คำนวณขนาด canvas ให้เต็มพื้นที่แต่คงสัดส่วน
-          const maxWidth = 1200
-          const maxHeight = 800
-          let newWidth = img.width
-          let newHeight = img.height
-
-          // คำนวณ ratio เพื่อปรับขนาดให้พอดีกับ canvas
-          const ratio = Math.min(maxWidth / newWidth, maxHeight / newHeight)
-          newWidth = newWidth * ratio
-          newHeight = newHeight * ratio
-
-          setCanvasSize({ width: newWidth, height: newHeight })
           setImage(img)
-          setLines([]) // Clear existing drawing
+          setLines([])
           setIsStarted(true)
+          // Canvas size will be calculated by useEffect
         }
       }
       reader.readAsDataURL(file)
@@ -140,22 +255,11 @@ function PlayColoring() {
     const img = new window.Image()
     img.src = imageUrl
     img.onload = () => {
-      // คำนวณขนาด canvas ให้เต็มพื้นที่แต่คงสัดส่วน
-      const maxWidth = 1200
-      const maxHeight = 800
-      let newWidth = img.width
-      let newHeight = img.height
-
-      // คำนวณ ratio เพื่อปรับขนาดให้พอดีกับ canvas
-      const ratio = Math.min(maxWidth / newWidth, maxHeight / newHeight)
-      newWidth = newWidth * ratio
-      newHeight = newHeight * ratio
-
-      setCanvasSize({ width: newWidth, height: newHeight })
       setImage(img)
       setLines([])
       setIsStarted(true)
       audioManager.playClick()
+      // Canvas size will be calculated by useEffect
     }
   }
 
@@ -244,7 +348,7 @@ function PlayColoring() {
         </div>
       </div>
 
-      <div className="coloring-container">
+      <div className="coloring-container" ref={containerRef}>
         <Toolbox
           currentColor={currentColor}
           onColorChange={setCurrentColor}

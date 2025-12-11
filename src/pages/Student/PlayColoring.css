@@ -2,6 +2,8 @@
   min-height: 100vh;
   background: linear-gradient(135deg, #FFD6E8 0%, #FFE5B4 100%);
   padding: 20px;
+  display: flex;
+  flex-direction: column;
 }
 
 .coloring-header {
@@ -265,6 +267,8 @@
   gap: 20px;
   justify-content: center;
   align-items: flex-start;
+  flex: 1;
+  padding: 10px 0;
 }
 
 .canvas-wrapper {
@@ -272,6 +276,10 @@
   border-radius: 16px;
   padding: 10px;
   box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 100%;
 }
 
 .drawing-stage {
@@ -280,6 +288,8 @@
   cursor: crosshair;
   touch-action: none;
   background: white;
+  display: block;
+  margin: 0 auto;
 }
 
 .mascot {
@@ -324,14 +334,278 @@
   50% { transform: translateY(-10px); }
 }
 
-/* Touch-friendly adjustments */
-@media (max-width: 768px) {
+/* Responsive adjustments for different screen sizes */
+
+/* Smart TV & 4K Displays (>= 1920px) - เพิ่มการรองรับสมาร์ททีวี */
+@media (min-width: 1920px) {
+  .coloring-page {
+    padding: 30px;
+  }
+
+  .coloring-header {
+    margin-bottom: 30px;
+  }
+
+  .coloring-header h1 {
+    font-size: 4rem;
+  }
+  
+  .back-btn, .change-image-btn {
+    font-size: 2rem;
+    padding: 20px 40px;
+    border-radius: 16px;
+  }
+
+  .music-btn {
+    font-size: 2rem;
+    padding: 20px 30px;
+  }
+  
+  .coloring-container {
+    gap: 50px;
+    max-width: 95%;
+    margin: 0 auto;
+    padding: 20px 0;
+  }
+
+  .canvas-wrapper {
+    padding: 20px;
+    border-radius: 24px;
+  }
+
+  .drawing-stage {
+    border-width: 5px;
+    border-radius: 12px;
+  }
+  
+  .mascot {
+    bottom: 60px;
+    right: 60px;
+  }
+  
+  .mascot-avatar {
+    font-size: 7rem;
+  }
+  
+  .mascot-speech {
+    font-size: 2rem;
+    padding: 25px 40px;
+    border-radius: 30px;
+  }
+
+  .mascot-speech::before {
+    top: -15px;
+    right: 40px;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-bottom: 15px solid white;
+  }
+
+  /* Setup screen for TV */
+  .setup-section {
+    padding: 50px;
+    border-radius: 30px;
+  }
+
+  .setup-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 35px;
+  }
+
+  .gallery-item {
+    min-width: 280px;
+    max-width: 280px;
+  }
+
+  .gallery-item img {
+    height: 280px;
+  }
+
+  .gallery-item span {
+    font-size: 1.3rem;
+    padding: 18px;
+  }
+
+  .upload-big-btn {
+    padding: 80px;
+    border-radius: 30px;
+    border-width: 6px;
+  }
+
+  .upload-big-btn .icon {
+    font-size: 6rem;
+  }
+
+  .upload-big-btn .text {
+    font-size: 2rem;
+  }
+
+  .upload-big-btn .hint {
+    font-size: 1.4rem;
+  }
+}
+
+/* Large screens (Desktop 1200-1920px) */
+@media (min-width: 1200px) and (max-width: 1920px) {
+  .coloring-container {
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+}
+
+/* Medium screens (Tablets 768-1199px) */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .coloring-header h1 {
+    font-size: 2rem;
+  }
+  
+  .back-btn, .change-image-btn, .music-btn {
+    font-size: 1rem;
+    padding: 10px 20px;
+  }
+  
+  .coloring-container {
+    gap: 15px;
+  }
+  
+  .mascot {
+    bottom: 20px;
+    right: 20px;
+  }
+  
+  .mascot-avatar {
+    font-size: 3rem;
+  }
+  
+  .mascot-speech {
+    font-size: 0.9rem;
+    padding: 8px 16px;
+  }
+}
+
+/* Small screens (Mobile <768px) */
+@media (max-width: 767px) {
+  .coloring-page {
+    padding: 10px;
+  }
+  
+  .coloring-header {
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+  
+  .coloring-header h1 {
+    font-size: 1.8rem;
+  }
+  
+  .header-actions {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .back-btn, .change-image-btn {
+    font-size: 0.9rem;
+    padding: 8px 16px;
+  }
+  
+  .music-btn {
+    font-size: 1.2rem;
+    padding: 8px 16px;
+  }
+  
   .coloring-container {
     flex-direction: column;
+    gap: 15px;
+    align-items: center;
   }
   
   .canvas-wrapper {
     width: 100%;
-    overflow-x: auto;
+    padding: 5px;
+  }
+  
+  .drawing-stage {
+    max-width: 100%;
+    height: auto;
+  }
+  
+  .mascot {
+    bottom: 15px;
+    right: 15px;
+  }
+  
+  .mascot-avatar {
+    font-size: 2.5rem;
+  }
+  
+  .mascot-speech {
+    font-size: 0.85rem;
+    padding: 8px 12px;
+  }
+  
+  .setup-section {
+    padding: 20px;
+  }
+  
+  .setup-section h2 {
+    font-size: 1.4rem;
+  }
+  
+  .image-gallery {
+    gap: 15px;
+  }
+  
+  .gallery-item {
+    min-width: 150px;
+    max-width: 150px;
+  }
+  
+  .gallery-item img {
+    height: 150px;
+  }
+  
+  .upload-big-btn {
+    padding: 30px;
+  }
+  
+  .upload-big-btn .icon {
+    font-size: 3rem;
+  }
+  
+  .upload-big-btn .text {
+    font-size: 1.2rem;
+  }
+}
+
+/* Landscape orientation adjustments */
+@media (max-height: 600px) and (orientation: landscape) {
+  .coloring-header {
+    margin-bottom: 10px;
+  }
+  
+  .coloring-header h1 {
+    font-size: 1.5rem;
+  }
+  
+  .back-btn, .change-image-btn, .music-btn {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+  
+  .coloring-container {
+    gap: 10px;
+  }
+  
+  .mascot {
+    display: none;
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .drawing-stage {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
   }
 }
