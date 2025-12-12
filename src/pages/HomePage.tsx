@@ -1,20 +1,27 @@
 import { Link } from 'react-router-dom'
-import { useEffect, useState } from 'react'
-import { getGames, GameConfig } from '../services/storage'
 
 function HomePage() {
-  const [games, setGames] = useState<GameConfig[]>([])
-
-  useEffect(() => {
-    // ตรวจสอบว่ามีเกมครบ 7 เกมหรือยัง ถ้าไม่ครบให้รีเซ็ต
-    const allGames = getGames()
-    if (allGames.length < 7) {
-      localStorage.removeItem('classroom_games')
-      window.location.reload()
-      return
+  // แสดงเฉพาะ 3 เกมหลักบนหน้าแรกตามที่ต้องการ
+  const tiles = [
+    {
+      path: '/coloring',
+      icon: '🎨',
+      name: 'ระบายสี',
+      description: 'สนุกกับการวาดและระบายสีด้วยนิ้ว หรือปากกาสไตลัส'
+    },
+    {
+      path: '/puzzle',
+      icon: '🧩',
+      name: 'จิ๊กซอว์',
+      description: 'ต่อภาพจิ๊กซอว์สนุก ๆ ลากวางชิ้นส่วนให้ถูกที่'
+    },
+    {
+      path: '/category',
+      icon: '🗂️',
+      name: 'จัดหมวดหมู่',
+      description: 'ลากรายการไปจัดเข้าหมวดหมู่ที่ถูกต้อง'
     }
-    setGames(allGames.filter(g => g.enabled).sort((a, b) => a.order - b.order))
-  }, [])
+  ]
 
   return (
     <div className="home-page">
@@ -25,11 +32,11 @@ function HomePage() {
       <h1 className="home-title">🎨 สตูดิโอห้องเรียนมหาสนุก 🎮</h1>
       
       <div className="game-cards">
-        {games.map(game => (
-          <Link key={game.id} to={game.path} className="game-card">
-            <div className="game-icon">{game.icon}</div>
-            <h2>{game.name}</h2>
-            <p>{game.description}</p>
+        {tiles.map(tile => (
+          <Link key={tile.path} to={tile.path} className="game-card">
+            <div className="game-icon">{tile.icon}</div>
+            <h2>{tile.name}</h2>
+            <p>{tile.description}</p>
           </Link>
         ))}
       </div>

@@ -309,22 +309,6 @@ function PlayColoring() {
                 </div>
               ))}
             </div>
-            <div className="divider">หรือ</div>
-          </div>
-
-          <div className="setup-section">
-            <h2>📤 อัปโหลดรูปของคุณเอง</h2>
-            <label className="upload-big-btn">
-              <input
-                type="file"
-                accept="image/*"
-                onChange={handleImageUpload}
-                style={{ display: 'none' }}
-              />
-              <span className="icon">📷</span>
-              <span className="text">เลือกรูปภาพ</span>
-              <span className="hint">รองรับ JPG, PNG</span>
-            </label>
           </div>
         </div>
       </div>

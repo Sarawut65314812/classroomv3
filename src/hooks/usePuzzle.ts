@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { audioManager } from '../utils/audio'
-import { getPuzzleConfigs } from '../services/storage'
+import { getPuzzleConfigs, getImagesByCategory } from '../services/storage'
 import { defaultPuzzleImages } from '../config/defaultImages'
 
 export interface PuzzleConfig {
@@ -47,6 +47,7 @@ export const usePuzzle = (): UsePuzzleReturn => {
   useEffect(() => {
     // Load both teacher configs and default images
     const teacherConfigs = getPuzzleConfigs()
+    const uploadedPuzzleImages = getImagesByCategory('puzzle')
     const defaultConfigs = defaultPuzzleImages.map(img => ({
       id: img.id,
       name: img.name,
@@ -54,7 +55,14 @@ export const usePuzzle = (): UsePuzzleReturn => {
       difficulty: 'easy' as DifficultyLevel,
       createdAt: new Date().toISOString()
     }))
-    setPuzzleConfigs([...defaultConfigs, ...teacherConfigs])
+    const uploadedConfigs = uploadedPuzzleImages.map(img => ({
+      id: img.id,
+      name: img.name,
+      imageUrl: img.url,
+      difficulty: 'easy' as DifficultyLevel,
+      createdAt: img.uploadedAt
+    }))
+    setPuzzleConfigs([...defaultConfigs, ...uploadedConfigs, ...teacherConfigs])
   }, [])
 
   // Auto-clear toast after 3 seconds

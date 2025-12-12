@@ -259,9 +259,7 @@ function PlayCategory() {
         <div className="category-game-header">
           <div className="header-left">
             <h1>🗂️ จัดหมวดหมู่</h1>
-            <div className="score-display">
-              คะแนน: <span className="score-number">{score}</span>
-            </div>
+            {/* score hidden per request */}
           </div>
           <div className="header-actions">
             <button className="music-btn" onClick={toggleMusic}>
@@ -308,10 +306,7 @@ function PlayCategory() {
             <div className="completion-modal">
               <div className="completion-icon">🎉</div>
               <h2>ยินดีด้วย!</h2>
-              <div className="completion-score">
-                <span className="score-value">{score}</span>
-                <span className="score-unit">คะแนน</span>
-              </div>
+              {/* completion score hidden per request */}
               <button className="play-again-btn" onClick={handleStart}>
                 เล่นอีกครั้ง
               </button>
