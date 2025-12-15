@@ -247,8 +247,8 @@
 }
 
 .evaluation-table thead {
-  background: linear-gradient(135deg, #FF6B9D 0%, #FFC75F 100%);
-  color: white;
+  background: #fff;
+  color: #000;
 }
 
 .evaluation-table th {
@@ -277,7 +277,7 @@
 
 .col-avg {
   width: 80px;
-  background: #FFC107;
+  background: #e0e0e0;
 }
 
 .col-actions {
@@ -437,11 +437,11 @@
 }
 
 .evaluation-table tbody tr:nth-child(even) {
-  background: #f9f9f9;
+  background: #f5f5f5;
 }
 
 .evaluation-table tbody tr:hover {
-  background: #f0f4ff;
+  background: #e8e8e8;
 }
 
 .evaluation-table td {
@@ -461,9 +461,9 @@
 }
 
 .cell-avg {
-  background: #fff9e6;
+  background: #e0e0e0;
   font-size: 1.1rem;
-  color: #f57c00;
+  color: #333;
 }
 
 .cell-score {

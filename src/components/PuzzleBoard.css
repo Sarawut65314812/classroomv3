@@ -102,6 +102,11 @@
   background: linear-gradient(135deg, #fed7d7 0%, #fff5f5 100%);
 }
 
+.board-slot.wrong-drop .placed-piece-image,
+.board-slot .placed-piece-image.wrong-piece {
+  box-shadow: inset 0 0 0 3px rgba(244, 67, 54, 0.45);
+}
+
 .empty-slot-content {
   width: 100%;
   height: 100%;
@@ -123,6 +128,10 @@
   user-select: none;
   -webkit-user-drag: none;
   pointer-events: none;
+}
+
+.placed-piece-image.wrong-piece {
+  filter: brightness(0.95);
 }
 
 /* พื้นที่ชิ้นส่วน */
@@ -168,6 +177,11 @@
   box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
+.draggable-piece.selected {
+  border-color: #48bb78;
+  box-shadow: 0 0 0 3px rgba(72, 187, 120, 0.35), 0 8px 20px rgba(72, 187, 120, 0.25);
+}
+
 .draggable-piece:hover {
   box-shadow: 0 8px 20px rgba(255, 107, 157, 0.3);
 }
@@ -176,6 +190,11 @@
   opacity: 0.5;
   cursor: grabbing;
   transform: rotate(5deg);
+}
+
+.board-slot.selected-target {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.25), 0 6px 18px rgba(102, 126, 234, 0.25);
 }
 
 .piece-image {

@@ -42,6 +42,7 @@ function PlayCategory() {
   const [score, setScore] = useState(0)
   const [completed, setCompleted] = useState(false)
   const [isMusicPlaying, setIsMusicPlaying] = useState(true)
+  const [selectedItemId, setSelectedItemId] = useState<string | null>(null)
 
   useEffect(() => {
     loadData()
@@ -281,6 +282,8 @@ function PlayCategory() {
                 items={getItemsInCategory(category.id)}
                 onDrop={handleDrop}
                 onRemove={handleRemove}
+                selectedItemId={selectedItemId}
+                setSelectedItemId={setSelectedItemId}
               />
             ))}
           </div>
@@ -293,7 +296,12 @@ function PlayCategory() {
                 <p className="tray-empty">✅ วางครบทุกรายการแล้ว!</p>
               ) : (
                 getUnplacedItems().map(item => (
-                  <DraggableItem key={item.id} item={item} />
+                  <DraggableItem
+                    key={item.id}
+                    item={item}
+                    isSelected={selectedItemId === item.id}
+                    onSelect={(id) => setSelectedItemId(selectedItemId === id ? null : id)}
+                  />
                 ))
               )}
             </div>
@@ -324,25 +332,36 @@ interface CategoryZoneProps {
   items: PlayItem[]
   onDrop: (itemId: string, categoryId: string) => void
   onRemove: (itemId: string) => void
+  selectedItemId: string | null
+  setSelectedItemId: (id: string | null) => void
 }
 
-function CategoryZone({ category, items, onDrop, onRemove }: CategoryZoneProps) {
+function CategoryZone({ category, items, onDrop, onRemove, selectedItemId, setSelectedItemId }: CategoryZoneProps) {
   const [{ isOver, canDrop }, drop] = useDrop(() => ({
     accept: 'CATEGORY_ITEM',
     drop: (item: { id: string }) => {
       onDrop(item.id, category.id)
+      setSelectedItemId(null)
     },
     collect: (monitor) => ({
       isOver: monitor.isOver(),
       canDrop: monitor.canDrop()
     })
-  }), [category.id])
+  }), [category.id, setSelectedItemId])
+
+  const handleZoneClick = () => {
+    if (selectedItemId) {
+      onDrop(selectedItemId, category.id)
+      setSelectedItemId(null)
+    }
+  }
 
   return (
     <div 
       ref={drop}
-      className={`category-zone ${isOver && canDrop ? 'drag-over' : ''}`}
+      className={`category-zone ${isOver && canDrop ? 'drag-over' : ''} ${selectedItemId ? 'tap-target' : ''}`}
       style={{ borderColor: category.color }}
+      onClick={handleZoneClick}
     >
       <div 
         className="category-zone-header"
@@ -397,9 +416,11 @@ function CategoryZone({ category, items, onDrop, onRemove }: CategoryZoneProps) 
 // Draggable Item Component
 interface DraggableItemProps {
   item: PlayItem
+  isSelected: boolean
+  onSelect: (id: string) => void
 }
 
-function DraggableItem({ item }: DraggableItemProps) {
+function DraggableItem({ item, isSelected, onSelect }: DraggableItemProps) {
   const [{ isDragging }, drag] = useDrag(() => ({
     type: 'CATEGORY_ITEM',
     item: { id: item.id },
@@ -411,7 +432,8 @@ function DraggableItem({ item }: DraggableItemProps) {
   return (
     <div
       ref={drag}
-      className={`draggable-item ${isDragging ? 'dragging' : ''}`}
+      className={`draggable-item ${isDragging ? 'dragging' : ''} ${isSelected ? 'selected' : ''}`}
+      onClick={() => onSelect(item.id)}
     >
       {item.imageUrl ? (
         <img src={item.imageUrl} alt={item.name} />

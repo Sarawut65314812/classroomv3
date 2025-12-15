@@ -308,9 +308,10 @@
 /* Game Layout */
 .game-layout {
   display: grid;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: 1fr;
   gap: 20px;
-  max-width: 1600px;
+  grid-template-rows: auto auto;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
@@ -336,12 +337,19 @@
   min-height: 300px;
   display: flex;
   flex-direction: column;
+  cursor: pointer;
 }
 
 .category-zone.drag-over {
   border-style: solid;
   box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
   transform: scale(1.02);
+}
+
+.category-zone.tap-target {
+  border-color: #667eea;
+  border-style: solid;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.25), 0 8px 32px rgba(102, 126, 234, 0.2);
 }
 
 .category-zone-header {
@@ -390,8 +398,8 @@
   border-radius: 16px;
   padding: 20px;
   box-shadow: 0 8px 32px rgba(0,0,0,0.1);
-  max-height: 80vh;
-  overflow-y: auto;
+  max-height: auto;
+  overflow-y: visible;
 }
 
 .items-tray h3 {
@@ -436,6 +444,12 @@
 .draggable-item.dragging {
   opacity: 0.5;
   cursor: grabbing;
+}
+
+.draggable-item.selected {
+  border-color: #48bb78;
+  border-width: 3px;
+  box-shadow: 0 0 0 3px rgba(72, 187, 120, 0.25), 0 6px 16px rgba(72, 187, 120, 0.2);
 }
 
 .draggable-item img {

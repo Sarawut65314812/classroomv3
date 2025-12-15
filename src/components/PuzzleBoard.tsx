@@ -26,6 +26,7 @@ function PuzzleBoard({ imageUrl, difficulty }: PuzzleBoardProps) {
   const [pieces, setPieces] = useState<PuzzlePiece[]>([])
   const [showHint, setShowHint] = useState(false)
   const [isComplete, setIsComplete] = useState(false)
+  const [selectedPieceId, setSelectedPieceId] = useState<number | null>(null)
   const gridSize = GRID_SIZE[difficulty]
 
   useEffect(() => {
@@ -84,6 +85,7 @@ function PuzzleBoard({ imageUrl, difficulty }: PuzzleBoardProps) {
       
       setPieces(shuffled)
       setIsComplete(false)
+      setSelectedPieceId(null)
     }
   }
 
@@ -142,6 +144,9 @@ function PuzzleBoard({ imageUrl, difficulty }: PuzzleBoardProps) {
 
       return newPieces
     })
+
+    // Clear tap selection after a move
+    setSelectedPieceId(null)
   }
 
   // นำชิ้นส่วนกลับไปพื้นที่
@@ -159,6 +164,10 @@ function PuzzleBoard({ imageUrl, difficulty }: PuzzleBoardProps) {
       audioManager.playClick()
       return newPieces
     })
+
+    if (selectedPieceId === pieceId) {
+      setSelectedPieceId(null)
+    }
   }
 
   // หาชิ้นส่วนที่อยู่ในตำแหน่งนั้นๆ
@@ -218,6 +227,9 @@ function PuzzleBoard({ imageUrl, difficulty }: PuzzleBoardProps) {
                 removePiece={removePiece}
                 showHint={showHint}
                 isCorrect={isCorrect}
+                selectedPieceId={selectedPieceId}
+                setSelectedPieceId={setSelectedPieceId}
+                getPieceById={(id) => pieces.find(p => p.id === id)}
               />
             )
           })}
@@ -232,6 +244,8 @@ function PuzzleBoard({ imageUrl, difficulty }: PuzzleBoardProps) {
                 key={piece.id}
                 piece={piece}
                 showHint={showHint}
+                isSelected={selectedPieceId === piece.id}
+                onSelect={(id) => setSelectedPieceId(id)}
               />
             ))}
           </div>
@@ -330,10 +344,14 @@ interface PuzzleSlotProps {
   removePiece: (pieceId: number) => void
   showHint: boolean
   isCorrect: boolean
+  selectedPieceId: number | null
+  setSelectedPieceId: (id: number | null) => void
+  getPieceById: (id: number) => PuzzlePiece | undefined
 }
 
-function PuzzleSlot({ position, piece, movePiece, removePiece, showHint, isCorrect }: PuzzleSlotProps) {
+function PuzzleSlot({ position, piece, movePiece, removePiece, showHint, isCorrect, selectedPieceId, setSelectedPieceId, getPieceById }: PuzzleSlotProps) {
   const [hasWrongPiece, setHasWrongPiece] = useState(false)
+  const isWrongPiece = !!piece && piece.correctPosition !== position
   
   // รับชิ้นส่วนที่ถูกลากมา
   const [{ isOver, canDrop }, drop] = useDrop(() => ({
@@ -382,22 +400,38 @@ function PuzzleSlot({ position, piece, movePiece, removePiece, showHint, isCorre
   useEffect(() => {
     if (!piece) {
       setHasWrongPiece(false)
+      return
     }
-  }, [piece])
+
+    if (!isWrongPiece) {
+      setHasWrongPiece(false)
+    }
+  }, [piece, isWrongPiece])
 
   return (
     <div
       ref={combinedRef}
-      className={`board-slot ${isOver && canDrop ? 'drop-target' : ''} ${piece ? 'filled' : ''} ${isDragging ? 'dragging' : ''} ${isCorrect && showHint ? 'correct-hint' : ''} ${hasWrongPiece && piece ? 'wrong-drop' : ''}`}
+      className={`board-slot ${isOver && canDrop ? 'drop-target' : ''} ${piece ? 'filled' : ''} ${isDragging ? 'dragging' : ''} ${isCorrect && showHint ? 'correct-hint' : ''} ${hasWrongPiece && piece ? 'wrong-drop' : ''} ${!piece && selectedPieceId !== null ? 'selected-target' : ''}`}
       onClick={() => {
-        if (piece) removePiece(piece.id)
+        if (selectedPieceId !== null) {
+          const selectedPiece = getPieceById(selectedPieceId)
+          const willBeCorrect = selectedPiece ? selectedPiece.correctPosition === position : false
+          setHasWrongPiece(!willBeCorrect)
+          movePiece(selectedPieceId, position)
+          setSelectedPieceId(null)
+        } else if (piece) {
+          removePiece(piece.id)
+          setSelectedPieceId(null)
+        } else {
+          audioManager.playClick()
+        }
       }}
     >
       {piece ? (
         <img
           src={piece.imageData}
           alt={`Piece ${piece.id}`}
-          className="placed-piece-image"
+          className={`placed-piece-image ${isWrongPiece ? 'wrong-piece' : ''}`}
           draggable={false}
         />
       ) : (
@@ -413,9 +447,11 @@ function PuzzleSlot({ position, piece, movePiece, removePiece, showHint, isCorre
 interface DraggablePieceProps {
   piece: PuzzlePiece
   showHint: boolean
+  isSelected: boolean
+  onSelect: (id: number | null) => void
 }
 
-function DraggablePiece({ piece, showHint }: DraggablePieceProps) {
+function DraggablePiece({ piece, showHint, isSelected, onSelect }: DraggablePieceProps) {
   const [{ isDragging }, drag, preview] = useDrag(() => ({
     type: 'PUZZLE_PIECE',
     item: { pieceId: piece.id, correctPosition: piece.correctPosition },
@@ -432,7 +468,8 @@ function DraggablePiece({ piece, showHint }: DraggablePieceProps) {
   return (
     <div
       ref={drag}
-      className={`draggable-piece ${isDragging ? 'dragging' : ''}`}
+      className={`draggable-piece ${isDragging ? 'dragging' : ''} ${isSelected ? 'selected' : ''}`}
+      onClick={() => onSelect(isSelected ? null : piece.id)}
     >
       <img
         src={piece.imageData}
