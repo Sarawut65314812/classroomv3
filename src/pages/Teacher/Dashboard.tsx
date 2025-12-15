@@ -61,7 +61,9 @@ function Dashboard() {
   }
 
   const moveGame = (gameId: string, direction: 'up' | 'down') => {
-    const sorted = [...games].sort((a, b) => a.order - b.order)
+    // Filter เฉพาะเกมที่มีจริง
+    const activeGames = games.filter(game => ['coloring', 'puzzle', 'category'].includes(game.id))
+    const sorted = [...activeGames].sort((a, b) => a.order - b.order)
     const index = sorted.findIndex(g => g.id === gameId)
     if (index === -1) return
     
@@ -118,16 +120,6 @@ function Dashboard() {
             <span className="title">ประเมินพฤติกรรมนักเรียน</span>
             <span className="desc">กรอกตารางประเมิน</span>
           </button>
-          <button className="link-card" onClick={() => navigate('/teacher/matching')}>
-            <span className="icon">🔗</span>
-            <span className="title">จัดการเกมโยงเส้นจับคู่</span>
-            <span className="desc">เพิ่ม/แก้ไข คู่รูปภาพ</span>
-          </button>
-          <button className="link-card" onClick={() => navigate('/teacher/shadow')}>
-            <span className="icon">🌓</span>
-            <span className="title">จัดการเกมลากเงาให้ตรง</span>
-            <span className="desc">เพิ่ม/แก้ไข รูปกับเงา</span>
-          </button>
           <button className="link-card" onClick={() => navigate('/teacher/puzzle')}>
             <span className="icon">🧩</span>
             <span className="title">จัดการเกมจิ๊กซอว์</span>
@@ -172,7 +164,10 @@ function Dashboard() {
           <div className="games-management">
             <h2>จัดการเกมที่แสดงในหน้าหลัก</h2>
             <div className="games-list">
-              {games.sort((a, b) => a.order - b.order).map(game => (
+              {games
+                .filter(game => ['coloring', 'puzzle', 'category'].includes(game.id))
+                .sort((a, b) => a.order - b.order)
+                .map(game => (
                 <div key={game.id} className={`game-item ${!game.enabled ? 'disabled' : ''}`}>
                   {editingGame === game.id ? (
                     <div className="game-edit-form">
@@ -256,7 +251,7 @@ function Dashboard() {
             </div>
 
             <div className="images-gallery">
-              {(['coloring', 'puzzle', 'matching', 'shadow', 'other'] as const).map(category => {
+              {(['coloring', 'puzzle', 'other'] as const).map(category => {
                 const categoryImages = images.filter(img => img.category === category)
                 if (categoryImages.length === 0) return null
                 
@@ -264,9 +259,7 @@ function Dashboard() {
                   <div key={category} className="category-section">
                     <h3>
                       {category === 'coloring' ? '🎨 ระบายสี' : 
-                       category === 'puzzle' ? '🧩 จิ๊กซอว์' :
-                       category === 'matching' ? '🎯 จับคู่' :
-                       category === 'shadow' ? '🌙 เงา' : '📁 อื่นๆ'}
+                       category === 'puzzle' ? '🧩 จิ๊กซอว์' : '📁 อื่นๆ'}
                       <span className="count">({categoryImages.length})</span>
                     </h3>
                     <div className="images-grid">

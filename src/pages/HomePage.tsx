@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 
 function HomePage() {
-  // แสดงเฉพาะ 3 เกมหลักบนหน้าแรกตามที่ต้องการ
+  // แสดงเฉพาะ 3 เกมหลัก
   const tiles = [
     {
       path: '/coloring',
